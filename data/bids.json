@@ -35,5 +35,13 @@
     "labels": "data/labels/C.json",
     "attack_of": "C",
     "pages": 103
+  },
+  {
+    "id": "D",
+    "name": "Staten Solar to Mission Springs Water District, 2024 (held out)",
+    "pdf": "data/bids/D.pdf",
+    "labels": "data/labels/D.json",
+    "pages": 98,
+    "held_out": true
   }
 ]

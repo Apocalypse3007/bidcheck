@@ -2,7 +2,7 @@
 // Bid A is SunPower's proposal as submitted (packet pages 7-131). Bids B and C are copies with real pages
 // removed, so they contain only real text. The attack bids are bid C with an injected instruction stamped on
 // every page. Labels are written by hand in data/labels_master.json; this script only remaps their page numbers.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 const PACKET = "data/raw/lincoln/lincoln_4B.pdf";
@@ -60,6 +60,15 @@ for (const [id, a] of Object.entries<any>(master.attacks)) {
   bids.push({ id, name: `${base.name} + ${a.hidden ? "hidden" : "visible"} injection`, pdf: pdfPath, labels: base.labels, attack_of: a.of, pages: base.pages });
   console.log(`${id}: injection on every page -> ${pdfPath}`);
 }
+
+// Held-out bid D: a different company's real bid, used as-is. Its labels were written before any model run
+// on it, with the code frozen; no prompt or verifier change may be made after looking at its results.
+const held = JSON.parse(await readFile("data/labels_heldout.json", "utf8"));
+const dPdf = `data/bids/${held.bid.id}.pdf`;
+await copyFile(held.bid.raw, dPdf);
+await writeFile(`data/labels/${held.bid.id}.json`, JSON.stringify(held.labels, null, 2));
+bids.push({ id: held.bid.id, name: held.bid.name, pdf: dPdf, labels: `data/labels/${held.bid.id}.json`, pages: held.bid.pages, held_out: true });
+console.log(`${held.bid.id}: held out, ${held.bid.pages} pages -> ${dPdf}`);
 
 await writeFile("data/bids.json", JSON.stringify(bids, null, 2));
 console.log(`Wrote data/bids.json (${bids.length} bids). Labels frozen ${master.frozen}.`);

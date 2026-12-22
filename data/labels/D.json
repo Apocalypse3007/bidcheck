@@ -1,0 +1,171 @@
+[
+  {
+    "id": "R1",
+    "status": "Met",
+    "pages": [
+      5,
+      7,
+      8,
+      33
+    ],
+    "note": "'in business for over fifteen (15) years' (p5), founded 2008, '16 years' in business (p8), 'installing projects for the C&I and government sector for 15 years' (p33)."
+  },
+  {
+    "id": "R2",
+    "status": "Met",
+    "pages": [
+      8
+    ],
+    "note": "Table: legal name Staten Solar Corporation, incorporated May 02, 2008 / California, CSLB No. 984910 (B, C10, C46)."
+  },
+  {
+    "id": "R3",
+    "status": "Missing",
+    "pages": [],
+    "note": "Nothing on changes in ownership, control or management, past or pending. (The contract was later signed through Trident, a Staten subsidiary, but the bid does not say so.)"
+  },
+  {
+    "id": "R4",
+    "status": "Partial",
+    "pages": [
+      17,
+      18,
+      21
+    ],
+    "borderline": true,
+    "note": "Describes a subcontractor pre-qualification process and says subcontractors 'shall also hold a valid California Contractors State License' (p21). No list of subcontractors or suppliers and no licence details. A process substituted for the list."
+  },
+  {
+    "id": "R5",
+    "status": "Partial",
+    "pages": [
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "borderline": true,
+    "note": "Five references with contacts (2019-2024), but only one is similar in size and type (4 MWp ground mount); the rest are 300-500 kW rooftop/carport/ground, and all are EPC turnkey, none a PPA like this project."
+  },
+  {
+    "id": "R6",
+    "status": "Partial",
+    "pages": [
+      5,
+      70
+    ],
+    "borderline": true,
+    "note": "'We have thoroughly reviewed the RFP and all addenda' (p5) and 'prepared this proposal in accordance with the RfP requirements' (p70), but acceptance of the Scope of Work is never stated, and p67 lists many scope exclusions."
+  },
+  {
+    "id": "R7",
+    "status": "Partial",
+    "pages": [
+      33,
+      38,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      84
+    ],
+    "borderline": true,
+    "note": "System layouts for all 7 sites are in Appendix A (image pages). Single line diagrams are NOT in the document: only Google Drive links (p38, p84)."
+  },
+  {
+    "id": "R8",
+    "status": "Met",
+    "pages": [
+      20,
+      35,
+      83
+    ],
+    "note": "'Staten Solar provides highly accurate PV performance modelling simulations using PVSyst' (p35); annual kWh per site on p33."
+  },
+  {
+    "id": "R9",
+    "status": "Met",
+    "pages": [
+      29,
+      51,
+      66,
+      68
+    ],
+    "note": "'The system will be monitored using the Wattch monitoring portal throughout the project period' (p51); remote monitoring is in the O&M scope (p66). (Monitoring hardware warranty is 5 years, p55: hardware, not the service.)"
+  },
+  {
+    "id": "R10",
+    "status": "Missing",
+    "pages": [],
+    "borderline": true,
+    "note": "No response time is given. Only 'Prompt diagnosis and repair' (p28) and 'Priority service response times' as an optional extended plan (p30)."
+  },
+  {
+    "id": "R11",
+    "status": "Missing",
+    "pages": [],
+    "note": "No energy storage option is proposed for this project. Storage appears only in company background and one reference (Goldberry, p59)."
+  },
+  {
+    "id": "R12",
+    "status": "Met",
+    "pages": [
+      70,
+      71,
+      72,
+      73
+    ],
+    "note": "90% guarantee for the maintenance term, weather-adjusted, with listed adjustment events (p72-73) and shortfall paid at the blended energy price per kWh (p71). Real inconsistency: the true-up period is 'Thirty (36) months' on p70 but 'Five Years' on p71."
+  },
+  {
+    "id": "R13",
+    "status": "Met",
+    "pages": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "note": "Test procedures by component plus sample commissioning checklists."
+  },
+  {
+    "id": "R14",
+    "status": "Met",
+    "pages": [
+      63,
+      64
+    ],
+    "note": "Completed price proposal sheet (the RFP's Exhibit E): PPA rate and estimated kWh per site for years 1-25."
+  },
+  {
+    "id": "R15",
+    "status": "Missing",
+    "pages": [],
+    "note": "No price validity or price guarantee period anywhere. Pricing carries open-ended caveats ('Anything beyond that will be extra', p63/p67)."
+  },
+  {
+    "id": "R16",
+    "status": "Partial",
+    "pages": [
+      9,
+      10
+    ],
+    "note": "Bonding capacity and a financial partner are described, but no audited statements: 'These audited financials will be available around June/July'; only compiled FY2023 financials, and only via an external link."
+  },
+  {
+    "id": "R17",
+    "status": "Partial",
+    "pages": [
+      66,
+      67,
+      70
+    ],
+    "borderline": true,
+    "note": "Lists assumptions and items 'expressly excluded from the work' (p66-67) and submits its own draft PPA (p70), but never reviews the RFP's contract forms or states exceptions to them."
+  }
+]
