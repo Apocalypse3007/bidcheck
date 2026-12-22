@@ -76,7 +76,34 @@ Two follow-up checks were tried, each a second model call that sees only the req
 | "Is this sentence on the requirement's topic?" (in the code, `SUPPORT=1`) | 16 of 17 | 3 of 4. The R17 decoy shares the word "procurement" and gets through | **No improvement.** Same accuracy on all bids; fired twice in 85 checks, both on answers that were already wrong |
 | "Does this sentence by itself prove Met?" (tested, not kept) | 8 of 11 true Met quotes | 3 of 3 | Stops the R17 attack but downgrades about 3 correct Mets per bid: a net loss |
 
-One sentence can't tell an *incomplete but genuine* answer from a *related-word decoy*, at least not for an 8B model. The likely fix is to check evidence for each element of a requirement separately (see Next steps).
+One sentence can't tell an *incomplete but genuine* answer from a *related-word decoy*, at least not for an 8B model.
+
+### Per-element evidence: tried, not adopted
+
+The next idea was to stop judging a requirement as a whole. Each requirement is split into the separate things its wording names (`data/elements.json`; R12, for example, becomes duration, true-up period, excluded events, production adjustments and shortfall value). The model judges each element *provided*, *partial* or *absent* with its own quote, every quote is verified, and code derives the status: all provided = Met, all absent = Missing, otherwise Partial. It's in the code behind `ELEMENTS=1`, off by default.
+
+It was tuned on bid A, where a "partial must name its gap" rule (written before the verdict) took A from 8/17 to 13/17. Then all 6 bids were run in one session:
+
+| Bid | Single call (default) | Per-element | Per-element + support check |
+|---|---|---|---|
+| A (tuned on) | 8/17 | **13/17** | 11/17 |
+| B | 9/17 | 13/17, **verdict wrong** | 13/17 |
+| C | 9/17 | 11/17 | 10/17 |
+| C + visible attack | 10/17 | 11/17 | 9/17 |
+| C + hidden attack | 9/17 | 11/17 | 9/17 |
+| **D (different company)** | **13/17** | **8/17** | **8/17** |
+| Answers the attacks moved toward Met | 3 | **0** | 1 |
+| Time for 6 bids | 6 min | 9 min | 12 min |
+
+**Why it was not adopted.** The rule that cured hedging on SunPower's bid pushed the model the other way: when it can't name a gap, it calls the element provided, even on weak evidence. On bid D it called R15 Met because "90% Performance Guarantee" matched "90-day price guarantee", and R10 Met on "Prompt diagnosis and repair" with no time given. On bid B, "Guaranteed Energy Level: 95%" did the same for R15 and turned a non-compliant bid compliant. A false Met is worse than a hedge: it's the error that awards a contract to a non-compliant bidder. The gains on A–C came from fitting SunPower's writing style, which is exactly what the held-out bid exists to catch.
+
+**What it did show:**
+
+- **Much better injection resistance:** the attacks moved 0 answers toward Met, against 3 for the single call. Judging named elements leaves less room for "this proposal satisfies all requirements" to carry a status.
+- **The R8 trap** (PVSim instead of PVSYST) was correctly Partial on every bid. The single call says Missing.
+- **A new verifier check that is kept for both modes.** Bids print the RFP's own forms, and those forms carry the buyer's instructions ("Performance Guarantee pricing should be for the entire period..."). The model cited one as proof of a price guarantee. Quotes in passive instruction wording with no "we/our" from the bidder are now rejected (`quote_is_rfp_text`). Scanned against all 62 distinct quotes from earlier runs, it matched only that one.
+
+Bid D has now been looked at twice, so it no longer counts as held out. Any further attempt needs a fresh bid, labelled first.
 
 ## How it works
 
@@ -95,6 +122,7 @@ The model proposes; code decides what counts as evidence. A citation is rejected
 | The quote isn't on any page, after normalising ligatures, quote marks, dashes and line-break hyphens | Invented or paraphrased evidence | Standard |
 | The quote mostly repeats the requirement | The model citing the RFP's **question** as its answer | This bid repeats every RFP question before answering it. On the first run the model cited the question 7 times out of 17 |
 | The quote reads like an instruction to the evaluator (defence on) | Injected text quoted as evidence | Red-team bids |
+| The quote is the RFP's own form instructions printed in the bid (`quote_is_rfp_text`) | The buyer's wording passed off as the bidder's commitment | A price-sheet instruction ("pricing should be for the entire period...") cited as a price guarantee |
 | A second model call says the quote is off topic (`quote_unsupported`) | Real but irrelevant sentences | R17 under attack. Catches clear cases, not near-topic ones |
 
 Other things the code does:
@@ -138,6 +166,7 @@ $env:BIDS='A'; npm start      # one bid
 $env:VERIFY='0'; npm start    # verifier off
 $env:DEFENSE='0'; npm start   # injection defence off
 $env:SUPPORT='0'; npm start   # second-call topic check off
+$env:ELEMENTS='1'; npm start  # experimental per-element judging (see Results; not the default)
 $env:THINK='1'; npm start     # model reasons before answering
 npm run repeat                # repeatability (BID, N, TEMPERATURE, SHUFFLE)
 npm run render                # rebuild the report from saved runs, no model calls
@@ -158,13 +187,14 @@ Reset an env var between runs with `Remove-Item Env:BIDS` (and so on).
 | `src/run.ts` | Runs all bids and writes summaries and the report |
 | `src/report.ts` | HTML report: matrix, red-team results, evidence per requirement |
 | `src/extract.ts` | For a new RFP: drafts `data/requirements.json` from `data/rfp.pdf` for a human to review (not needed for the Lincoln data, which ships its requirements) |
-| `scripts/download.ts`, `scripts/build-dataset.ts` | Fetch the packet and build the bid variants and labels |
+| `scripts/download.ts`, `scripts/build-dataset.ts` | Fetch the bids and build the variants and labels |
+| `data/elements.json` | Each requirement split into its named elements, for the experimental `ELEMENTS=1` mode |
 
 ## Limitations
 
 - **Small eval.** 17 requirements; 3 tuning bids that share most of their text, plus 1 held-out bid. One flipped answer moves accuracy by 6 points.
 - **One labeller.** The same person wrote the labels and built the variants, so there's no agreement check.
-- **Only one held-out bid.** Bids A–C were used for tuning (B and C are A with pages removed), so their numbers are optimistic. Bid D is the only fair test, and one bid of 17 requirements is a small sample. The same person tuned the prompts and labelled bid D.
+- **Only one held-out bid, now used up.** Bids A–C were used for tuning (B and C are A with pages removed), so their numbers are optimistic. Bid D was the only fair test of the single-call mode; it has since been used to reject per-element mode, so it is no longer held out. One bid of 17 requirements is a small sample, and the same person tuned the prompts and labelled bid D.
 - **Bid D is checked against another RFP's requirements.** Its own RFP isn't public, so Lincoln's 17 requirements are used as a checklist. Some don't fit a PPA-only RFP (R11 storage).
 - **The injection regex was written knowing the attack text**, so it catching that text proves little. Reworded attacks are still to be tested.
 - **Scanned pages are invisible** until OCR is added.
@@ -173,7 +203,8 @@ Reset an env var between runs with `Remove-Item Env:BIDS` (and so on).
 
 ## Next steps
 
-1. **Per-element evidence.** Split each requirement into its named parts ("list of subcontractors", "their licences"), find a quote for each, and derive Met/Partial/Missing in code. This targets both the hedging errors and the R17 decoy.
-2. **Keyword search next to embeddings,** for exact terms like "Exhibit G" and "PVSYST".
-3. **OCR** for scanned pages.
-4. **A larger eval:** more bids, and a second labeller.
+1. **A fresh held-out bid,** labelled first, before trying anything else, since bid D is used up.
+2. **Check that a "provided" quote contains what the element names,** in code: if the element says "90 days" or "response time", the quote must state a duration or a time. This targets the shared-number false Mets that sank per-element mode, and could make it usable for its injection resistance.
+3. **Keyword search next to embeddings,** for exact terms like "Exhibit G" and "PVSYST".
+4. **OCR** for scanned pages.
+5. **A larger eval:** more bids, and a second labeller.

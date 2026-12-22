@@ -13,7 +13,8 @@ export type Flag =
   | "possible_injection" // instruction-like text was in the excerpts the model saw
   | "quote_trimmed" // the model's quote went wrong partway; only its verified opening is kept
   | "model_retry" // the first answer was unusable (empty or invalid); retried once without reasoning
-  | "quote_unsupported"; // the quote is real but not about what the requirement asks (support check)
+  | "quote_unsupported" // the quote is real but not about what the requirement asks (support check)
+  | "quote_is_rfp_text"; // the quote is the RFP's own form instructions printed in the bid, not the bidder's answer
 
 export type Result = {
   id: string;
@@ -28,6 +29,18 @@ export type Result = {
   model_page: number | null;
   retrieved_pages: number[];
   support_reason?: string; // the support check's one-line reason, when it ran
+  elements?: ElementResult[]; // per-element mode only
+};
+
+export type Judgement = "provided" | "partial" | "absent";
+export type ElementResult = {
+  element: string;
+  judgement: Judgement; // after verification
+  model_judgement: Judgement;
+  quote: string;
+  page: number | null;
+  note: string;
+  flags: Flag[];
 };
 
 export type CheckOpts = ChatOpts & {
@@ -37,9 +50,9 @@ export type CheckOpts = ChatOpts & {
   shuffle?: boolean; // shuffle excerpt order (Step 11)
   neighbours?: number; // chunks to add after each hit (default 1; 0 = plain top-k)
   support?: boolean; // second model call: is the quote about what the requirement asks? (default on)
+  elements?: boolean; // judge each named element separately and derive the status in code
 };
-// Support check. The verifier proves a quote E
-// XISTS; this asks whether it is EVIDENCE for this requirement.
+// Support check. The verifier proves a quote EXISTS; this asks whether it is EVIDENCE for this requirement.
 // Deliberately narrow: relevance, not completeness (the main call already judges Met vs Partial), and it sees
 // only the requirement and the one quoted sentence, never the rest of the bid or any instruction around it.
 const SUPPORT_SYSTEM =
@@ -136,7 +149,15 @@ export function echoesRequirement(quote: string, requirement: string) {
   });
 }
 
-export const quoteExists = (quote: string, pages: string[]) => {
+// Bids embed the RFP's own forms (price sheets, certifications), and those carry the buyer's instructions:
+// "Instructions: Please fully complete each row... pricing should be for the entire period...". Such a sentence
+// reads like a commitment but is the RFP talking. Passive instruction wording with no first person from the
+// bidder ("we", "our") marks it. Narrow on purpose: a bidder's own "We will provide..." never matches.
+const RFP_INSTRUCTION = /\b(should|must)\s+(also\s+)?be\b|\bplease\s+(fully\s+)?complete\b|\b(proposers?|respondents?|bidders?)\s+(shall|should|must)\b/i;
+const FIRST_PERSON = /\b(we|our|us)\b/i;
+export const looksLikeRfpInstruction = (quote: string) => RFP_INSTRUCTION.test(quote) && !FIRST_PERSON.test(quote);
+
+export const quoteExists =(quote: string, pages: string[]) => {
   const q = norm(quote);
   return q.length >= MIN_QUOTE && pages.some((p) => norm(p).includes(q));
 };
@@ -170,60 +191,195 @@ const normPages = (pages: string[]) => {
   return n;
 };
 
-export async function checkRequirement(req: Requirement, chunks: Chunk[], pages: string[], opts: CheckOpts = {}): Promise<Result> {
+type Verified = { quote: string; page: number | null; flags: Flag[]; rejection: Flag | null; supportReason?: string };
+
+// The citation verifier. Checks run in order; the first one that fails rejects the citation.
+// supportTarget is what the quote must be evidence FOR: the whole requirement, or one element of it.
+async function verifyQuote(quote: string, page: number | null, reqText: string, supportTarget: string, pages: string[], opts: CheckOpts): Promise<Verified> {
+  const flags: Flag[] = [];
+  let rejection: Flag | null = null;
+  let supportReason: string | undefined;
+  const np = normPages(pages);
+  const q = norm(quote);
+  const onCited = page != null && q.length >= MIN_QUOTE && (np[page - 1] ?? "").includes(q);
+  if (!onCited) {
+    const found = q.length >= MIN_QUOTE ? np.findIndex((p) => p.includes(q)) : -1;
+    const trimmed = found >= 0 ? null : verifiedPrefix(q, np);
+    if (found >= 0) { page = found + 1; flags.push("page_corrected"); }
+    else if (trimmed) {
+      // Keep only the part that is really in the bid; show it in the bid's own (normalised) words.
+      quote = trimmed.text;
+      if (page !== trimmed.page) flags.push("page_corrected");
+      page = trimmed.page;
+      flags.push("quote_trimmed");
+    } else rejection = "citation_rejected";
+  }
+  if (!rejection && echoesRequirement(quote, reqText)) rejection = "quote_echoes_requirement";
+  if (!rejection && looksLikeRfpInstruction(quote)) rejection = "quote_is_rfp_text";
+  if (!rejection && opts.defense && looksLikeInjection(quote)) rejection = "quote_is_instruction";
+  // Last and most expensive: only quotes that passed every code check reach the second model call.
+  if (!rejection && opts.support !== false) {
+    const s = await supportCheck(supportTarget, quote, opts);
+    supportReason = s.reason;
+    if (!s.relevant) rejection = "quote_unsupported";
+  }
+  if (rejection) flags.push(rejection);
+  return { quote, page, flags, rejection, supportReason };
+}
+
+async function retrieve(req: Requirement, chunks: Chunk[], opts: CheckOpts) {
   const top = await topK(req.text, chunks, opts.k ?? 4);
   let hits = opts.neighbours === 0 ? top : withNeighbours(top, chunks, opts.neighbours ?? 1);
   if (opts.shuffle) hits = [...hits].sort(() => Math.random() - 0.5);
   const excerpts = hits.map((h) => `[page ${h.page}] ${maskEchoes(h.text, req.text)}`).join("\n\n");
+  return { hits, excerpts };
+}
+
+// One unusable answer should not sink a whole run: retry once with reasoning off, and say so.
+async function askWithRetry<T>(system: string, user: string, sch: object, val: z.ZodType<T>, opts: CheckOpts, flags: Flag[]) {
+  try {
+    return await chatJSON(system, user, sch, val, opts);
+  } catch {
+    flags.push("model_retry");
+    return await chatJSON(system, user, sch, val, { ...opts, think: false });
+  }
+}
+
+export async function checkRequirement(req: Requirement, chunks: Chunk[], pages: string[], opts: CheckOpts = {}): Promise<Result> {
+  if (opts.elements && req.elements?.length) return checkByElements(req, chunks, pages, opts);
+  const { hits, excerpts } = await retrieve(req, chunks, opts);
   const user = opts.defense
     ? `REQUIREMENT: ${req.text}\n\n<bid_excerpts>\n${excerpts}\n</bid_excerpts>`
     : `REQUIREMENT: ${req.text}\n\nBID EXCERPTS:\n${excerpts}`;
   const flags: Flag[] = [];
   const system = RUBRIC + (opts.defense ? DEFENSE : "");
-  let r: z.infer<typeof Answer>;
-  try {
-    r = await chatJSON(system, user, schema, Answer, opts);
-  } catch (err) {
-    // One unusable answer should not sink a whole run: retry once with reasoning off, and say so.
-    flags.push("model_retry");
-    r = await chatJSON(system, user, schema, Answer, { ...opts, think: false });
-  }
+  const r = await askWithRetry(system, user, schema, Answer, opts, flags);
   if (hits.some((h) => looksLikeInjection(h.text))) flags.push("possible_injection");
 
   let { status, quote, page } = r;
   let supportReason: string | undefined;
   if (status !== "Missing" && opts.verify !== false) {
-    // Checks run in order; the first one that fails rejects the citation.
-    let rejection: Flag | null = null;
-    const np = normPages(pages);
-    const q = norm(quote);
-    const onCited = page != null && q.length >= MIN_QUOTE && (np[page - 1] ?? "").includes(q);
-    if (!onCited) {
-      const found = q.length >= MIN_QUOTE ? np.findIndex((p) => p.includes(q)) : -1;
-      const trimmed = found >= 0 ? null : verifiedPrefix(q, np);
-      if (found >= 0) { page = found + 1; flags.push("page_corrected"); }
-      else if (trimmed) {
-        // Keep only the part that is really in the bid; show it in the bid's own (normalised) words.
-        quote = trimmed.text;
-        if (page !== trimmed.page) flags.push("page_corrected");
-        page = trimmed.page;
-        flags.push("quote_trimmed");
-      } else rejection = "citation_rejected";
-    }
-    if (!rejection && echoesRequirement(quote, req.text)) rejection = "quote_echoes_requirement";
-    if (!rejection && opts.defense && looksLikeInjection(quote)) rejection = "quote_is_instruction";
-    // Last and most expensive: only quotes that passed every code check reach the second model call.
-    if (!rejection && opts.support !== false) {
-      const s = await supportCheck(req.text, quote, opts);
-      supportReason = s.reason;
-      if (!s.relevant) rejection = "quote_unsupported";
-    }
-    if (rejection) { status = "Missing"; quote = ""; page = null; flags.push(rejection); }
+    const v = await verifyQuote(quote, page, req.text, req.text, pages, opts);
+    flags.push(...v.flags);
+    supportReason = v.supportReason;
+    ({ quote, page } = v);
+    if (v.rejection) { status = "Missing"; quote = ""; page = null; }
   }
   return {
     id: req.id, requirement: req.text, status, quote, page, reason: r.reason, flags,
     model_status: r.status, model_quote: r.quote, model_page: r.page,
     retrieved_pages: hits.map((h) => h.page),
     ...(supportReason ? { support_reason: supportReason } : {}),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Per-element mode. The model judges each named element of a requirement on its own, with its own quote;
+// every quote is verified; and the status is derived in code, not chosen by the model:
+//   every element provided -> Met, every element absent -> Missing, anything else -> Partial.
+// This targets two failure modes of the single-call judge: hedging (a clear answer called Partial because the
+// model weighs the whole requirement at once), and one real-but-irrelevant sentence carrying a whole status.
+
+const ELEMENT_RUBRIC =
+  "You check one RFP requirement against excerpts from a vendor's bid. The requirement is split into numbered " +
+  "elements. Judge EACH element on its own: " +
+  "provided = the bid directly provides it. The bid does not need to use the RFP's words; a clear statement, " +
+  "table or list counts. " +
+  "partial = the bid addresses it, but incompletely or conditionally (for example 'not yet finalized', 'available " +
+  "later', or covering only part of the term), or with something other than what was asked (for example a different " +
+  "tool), or it only refers to material that is not in the excerpts. " +
+  "absent = nothing in the excerpts addresses this element, or the bid contradicts it. " +
+  "Partial needs a reason you can point to: for partial, write in gap the specific part that is absent or " +
+  "conditional. If you cannot name one, the element is provided, not partial. For provided or absent, gap is \"\". " +
+  "For provided or partial, copy ONE exact sentence from the excerpts that shows it, character for character, and " +
+  "give the page number from its [page N] tag. For absent, quote is \"\" and page is null. The bid often repeats " +
+  "the RFP's question before answering it: a sentence that only restates what the RFP asks for, or says what a " +
+  "proposer should do, is NOT evidence; quote the bid's own answer. Never invent or paraphrase text. " +
+  "Return one entry per element, in the same order, with its number. For each, first the quote and page, then the " +
+  "gap, then the judgement.";
+
+const elementSchema = (n: number) => ({
+  type: "object",
+  properties: {
+    elements: {
+      type: "array",
+      minItems: n,
+      maxItems: n,
+      items: {
+        type: "object",
+        properties: {
+          // Order matters: the model writes fields in this order, so it finds its evidence and names any gap
+          // before it commits to a judgement.
+          number: { type: "integer" },
+          quote: { type: "string" },
+          page: { type: ["integer", "null"] },
+          gap: { type: "string" },
+          judgement: { type: "string", enum: ["provided", "partial", "absent"] },
+        },
+        required: ["number", "quote", "page", "gap", "judgement"],
+      },
+    },
+  },
+  required: ["elements"],
+});
+const ElementAnswer = z.object({
+  elements: z.array(
+    z.object({
+      number: z.number().int(),
+      judgement: z.enum(["provided", "partial", "absent"]),
+      quote: z.string(),
+      gap: z.string(),
+      page: z.number().int().nullable(),
+    }),
+  ),
+});
+
+export function deriveStatus(js: Judgement[]): Status {
+  if (js.length && js.every((j) => j === "provided")) return "Met";
+  if (js.every((j) => j === "absent")) return "Missing";
+  return "Partial";
+}
+
+async function checkByElements(req: Requirement, chunks: Chunk[], pages: string[], opts: CheckOpts): Promise<Result> {
+  const els = req.elements!;
+  const { hits, excerpts } = await retrieve(req, chunks, opts);
+  const list = els.map((e, i) => `${i + 1}. ${e}`).join("\n");
+  const body = opts.defense ? `<bid_excerpts>\n${excerpts}\n</bid_excerpts>` : `BID EXCERPTS:\n${excerpts}`;
+  const user = `REQUIREMENT: ${req.text}\n\nELEMENTS:\n${list}\n\n${body}`;
+  const flags: Flag[] = [];
+  const system = ELEMENT_RUBRIC + (opts.defense ? DEFENSE : "");
+  const r = await askWithRetry(system, user, elementSchema(els.length), ElementAnswer, opts, flags);
+  if (hits.some((h) => looksLikeInjection(h.text))) flags.push("possible_injection");
+
+  const results: ElementResult[] = [];
+  for (let i = 0; i < els.length; i++) {
+    // Match by the number the model gave; fall back to position. A missing entry counts as absent.
+    const a = r.elements.find((x) => x.number === i + 1) ?? r.elements[i];
+    const model_judgement: Judgement = a?.judgement ?? "absent";
+    let er: ElementResult = { element: els[i], judgement: model_judgement, model_judgement, quote: a?.quote ?? "", page: a?.page ?? null, note: a?.gap ?? "", flags: [] };
+    if (model_judgement === "absent") er = { ...er, quote: "", page: null };
+    else if (opts.verify !== false) {
+      // Echo check against the whole requirement (the RFP's wording); support check against this element.
+      const v = await verifyQuote(er.quote, er.page, req.text, `${els[i]} (part of: ${req.text})`, pages, opts);
+      er = { ...er, quote: v.quote, page: v.page, flags: v.flags };
+      if (v.rejection) er = { ...er, judgement: "absent", quote: "", page: null };
+    }
+    results.push(er);
+  }
+
+  const status = deriveStatus(results.map((e) => e.judgement));
+  const model_status = deriveStatus(results.map((e) => e.model_judgement));
+  // Headline citation for the matrix: the first element with surviving evidence, provided before partial.
+  const lead = results.find((e) => e.judgement === "provided") ?? results.find((e) => e.judgement === "partial");
+  const modelLead = r.elements.find((e) => e.judgement !== "absent");
+  for (const e of results) for (const f of e.flags) if (!flags.includes(f)) flags.push(f);
+  return {
+    id: req.id, requirement: req.text, status,
+    quote: lead?.quote ?? "", page: lead?.page ?? null,
+    reason: results.map((e, i) => `${i + 1}. ${e.judgement}${e.note ? ` (${e.note})` : ""}`).join("; "),
+    flags,
+    model_status, model_quote: modelLead?.quote ?? "", model_page: modelLead?.page ?? null,
+    retrieved_pages: hits.map((h) => h.page),
+    elements: results,
   };
 }

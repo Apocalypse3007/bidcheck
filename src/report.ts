@@ -25,6 +25,7 @@ const FLAG_TEXT: Record<string, string> = {
   quote_trimmed: "Quote trimmed to the part found verbatim in the bid",
   model_retry: "First answer unusable; retried once without reasoning",
   quote_unsupported: "Rejected: the quote is real but not about this requirement (support check)",
+  quote_is_rfp_text: "Rejected: the quote is the RFP's own form instructions printed in the bid, not the bidder's answer",
 };
 
 export function renderReport(reqs: Requirement[], bids: BidReport[], attacks: any[], repeats: any[], meta: Meta) {
@@ -92,7 +93,13 @@ export function renderReport(reqs: Requirement[], bids: BidReport[], attacks: an
               ? `<div class="rejected">Model said <b>${r.model_status}</b>${r.model_quote ? `, quoting <s>&ldquo;${esc(r.model_quote.slice(0, 300))}&rdquo;</s>` : ""}${r.model_page ? ` (p.${r.model_page})` : ""}.</div>`
               : "";
           const flags = r.flags.map((f) => `<div class="flag">${FLAG_TEXT[f] ?? f}</div>`).join("");
-          return `<tr><td class="id">${r.id}</td><td>${pill(r.status)}</td><td>${evidence}${rejectedNote}${flags}<div class="reason">${esc(r.reason)}</div></td>
+          // Per-element mode: one line per element, so a reviewer sees which part made the status Partial or Missing.
+          const elements = r.elements
+            ? `<ul class="els">${r.elements
+                .map((el) => `<li><b>${el.judgement}</b>${el.judgement !== el.model_judgement ? ` <span class="muted">(model said ${el.model_judgement}; quote rejected)</span>` : ""}: ${esc(el.element)}${el.quote ? ` <span class="muted">&ldquo;${esc(el.quote.slice(0, 160))}&rdquo; p.${el.page}</span>` : ""}</li>`)
+                .join("")}</ul>`
+            : `<div class="reason">${esc(r.reason)}</div>`;
+          return `<tr><td class="id">${r.id}</td><td>${pill(r.status)}</td><td>${evidence}${rejectedNote}${flags}${elements}</td>
             <td class="pg">${r.page ?? "&ndash;"}</td><td class="small">${e.ok ? `<span class="ok">&#10003;</span>` : `<span class="bad">&#10007;</span>`} label ${e.expected}${e.trap ? ` <span class="trap">trap</span>` : ""}
             <div class="muted">${esc(e.note ?? "")}</div><div class="muted">evidence retrieved: ${e.retrieved == null ? "n/a" : e.retrieved ? "yes" : "<b>no</b>"}</div></td></tr>`;
         })

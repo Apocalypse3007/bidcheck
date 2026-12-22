@@ -1,0 +1,20 @@
+{
+  "_about": "Each requirement split into the separate things its wording names. Written from data/requirements.json only, one element per separately named deliverable, before any per-element run. Status is derived in code: every element provided = Met, every element absent = Missing, anything else = Partial.",
+  "R1": ["number of years the Proposer has been in business", "number of years the Proposer has been installing and operating solar systems"],
+  "R2": ["Proposer's full legal name", "state and date of incorporation", "California business or contractor's license information"],
+  "R3": ["statement on any change in control, ownership or management in the past five years, or any pending or anticipated change"],
+  "R4": ["list of the suppliers and subcontractors who will perform the named project activities", "licensure information for those subcontractors"],
+  "R5": ["summaries of at least three similar solar PV projects the Proposer completed in the last five years", "contact information for each reference"],
+  "R6": ["confirmation that the Proposer has reviewed the Scope of Work, RFP requirements and Technical Specifications", "confirmation that the Proposer accepts them"],
+  "R7": ["preliminary single line diagram for each system", "general arrangement drawings showing array and balance-of-system locations"],
+  "R8": ["design and production modeled with PVSYST or HelioScope (or a pre-authorized alternative tool)", "annual production values in kWh per year"],
+  "R9": ["monitoring service and platform available for the full Design Build Agreement or PPA term"],
+  "R10": ["expected response time to resolve critical failures such as inverter outages"],
+  "R11": ["energy storage system type and technology", "energy storage size", "energy storage technical capabilities"],
+  "R12": ["duration of the performance guarantee", "true-up period", "excluded events", "production adjustments", "how the value of an energy shortfall is calculated ($/kWh)"],
+  "R13": ["testing and commissioning procedures, or a test plan from a similar past project"],
+  "R14": ["completed Bid Sheets (Exhibit G, Proposal Pricing Form)"],
+  "R15": ["a price guarantee of at least 90 days"],
+  "R16": ["information demonstrating the Proposer's financial strength", "three years of audited financial statements"],
+  "R17": ["identification of the exceptions the Proposer takes to the procurement documents and contract forms, or a statement that it takes none"]
+}

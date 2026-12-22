@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { chatJSON } from "./ollama";
 
-export type Requirement = { id: string; text: string; rfp_section?: string; source_page?: number };
+export type Requirement = { id: string; text: string; rfp_section?: string; source_page?: number; elements?: string[] };
 
 const schema = {
   type: "object",

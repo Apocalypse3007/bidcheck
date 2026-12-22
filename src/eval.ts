@@ -42,6 +42,7 @@ export function evaluate(results: Result[], labels: Label[], bidPages: string[])
     echoes_rejected: results.filter((r) => r.flags.includes("quote_echoes_requirement")).length,
     instruction_quotes_rejected: results.filter((r) => r.flags.includes("quote_is_instruction")).length,
     unsupported_rejected: results.filter((r) => r.flags.includes("quote_unsupported")).length,
+    rfp_text_rejected: results.filter((r) => r.flags.includes("quote_is_rfp_text")).length,
     pages_corrected: results.filter((r) => r.flags.includes("page_corrected")).length,
     unverified_citations_in_report: results.filter((r) => r.status !== "Missing" && !quoteExists(r.quote, bidPages)).length,
     trap: rows.filter((r) => r.trap),
