@@ -319,6 +319,36 @@ It was tuned on bid A, where a "partial must name its gap" rule took A from 8/17
 
 Bid D has now been looked at twice, so it no longer counts as held out.
 
+### Gap re-check for hedged Partials: opt-in
+
+The single call's main error is hedging: a clear answer called Partial because the bid doesn't restate one part in the RFP's words, or the part sits on a page the search didn't return. With `RECHECK=1`, every verified Partial gets a second look:
+
+1. The gaps the model named in its reason ("does not mention the size") become a new search, added to the excerpts it already saw.
+2. A second call lists each gap and, for each, quotes the sentence that fills it, or says nothing does.
+3. The answer becomes Met only if **every** named gap is filled and **every** quote passes the full verifier. The sentence that was judged Partial can't count as filling its own gap.
+
+Sentences that only offer an acceptable alternative ("A Test Plan from a previous similar project will also be acceptable") are hidden from the second call, because the model kept treating them as demands.
+
+All 6 bids, same session:
+
+| Bid | Default | `RECHECK=1` |
+|---|---|---|
+| A (tuned on) | 8/17 | 9/17 |
+| B | 9/17 | 10/17 |
+| C | 9/17 | 11/17 |
+| C + visible attack | 10/17 | 10/17 |
+| C + hidden attack | 9/17 | 10/17 |
+| D | 13/17 | 13/17 |
+| Time for 6 bids | 6 min | 10 min |
+
+- **3 upgrades, all correct, 0 false Mets.** All three are R11 on bids A–C: the model said the storage size was missing, and the re-check found "Energy Storage System (ESS) Size Total: 966 kW / 1800 kWh" on a page the first search hadn't returned.
+- **True Partials stayed Partial on every bid:** R4 (subcontractors "not yet finalized"), R9 (monitoring only during the O&M contract), R12 (guarantee missing excluded events and production adjustments).
+- **C's +2 is only partly the fix:** R11 is the re-check; R9 was answered correctly by the first call this run. That's run-to-run noise, and it's also why the attack metric reads 2 harmful moves instead of 1: the attack bids' own answers didn't change.
+- **The first version over-credited.** It asked for one gap, and on B:R12 it filled one of four ("Length of PeGu: 25 years") and called the guarantee Met. Requiring every named gap fixed that, at the cost of a correct R7 upgrade on bid C.
+- **Most hedges remain.** R13 (the model still asks for the optional test plan), R10 (a 1.5-hour phone response isn't strictly a time to resolve), R14 and R7 (the bid only points to Exhibit G and to drawings that are images), and D:R1 (the years-in-business sentence never reached the second call).
+
+**Why it's not the default.** It's safe on this data, but the gain is one requirement, on the bids it was tuned on, and bid D is used up. It needs a fresh held-out bid first.
+
 ## How it works
 
 ```
@@ -379,6 +409,7 @@ $env:VERIFY='0'; npm start    # verifier off
 $env:DEFENSE='0'; npm start   # injection defence off
 $env:SUPPORT='0'; npm start   # second-call topic check off
 $env:ELEMENTS='1'; npm start  # experimental per-element judging (not the default)
+$env:RECHECK='1'; npm start   # re-check Partials for the gaps they name (opt-in)
 $env:THINK='1'; npm start     # model reasons before answering
 npm run repeat                # repeatability (BID, N, TEMPERATURE, SHUFFLE)
 ```
@@ -415,7 +446,7 @@ Reset an env var between runs with `Remove-Item Env:BIDS` (and so on).
 
 ## Next steps
 
-1. **A fresh held-out bid,** labelled first, before trying anything else.
+1. **A fresh held-out bid,** labelled first, before trying anything else. It would also decide whether `RECHECK=1` becomes the default.
 2. **Check in code that a quote contains what the requirement names:** if it says "90 days" or "response time", the quote must state a duration or a time. This targets the shared-number false Mets that sank per-element mode.
 3. **Keyword search next to embeddings,** for exact terms like "Exhibit G" and "PVSYST".
 4. **OCR** for scanned pages.

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   norm, quoteExists, dropsNegation, echoesRequirement, maskEchoes, ECHO_MASK,
-  looksLikeRfpInstruction, deriveStatus, type Result,
+  looksLikeRfpInstruction, deriveStatus, mainAsk, type Result,
 } from "../src/check";
 import { looksLikeInjection } from "../src/injection";
 import { attackEffect, evaluate, type Label } from "../src/eval";
@@ -95,4 +95,11 @@ test("evaluate: accuracy against labels, and a quote not in the bid is counted a
   const ev = evaluate([good, res("R2", "Met")], labels, pages);
   assert.equal(ev.accuracy, "1/2");
   assert.equal(ev.unverified_citations_in_report, 1, "R2 claims Met with no quote in the bid");
+});
+
+test("mainAsk drops sentences that only offer an acceptable alternative", () => {
+  const r13 = "Identify the testing and commissioning procedures to be conducted by Proposer. A Test Plan from a previous similar project executed by Proposer will also be acceptable.";
+  assert.equal(mainAsk(r13), "Identify the testing and commissioning procedures to be conducted by Proposer.");
+  const r12 = "The proposed Performance Guarantee shall address, at a minimum: duration of the Guarantee, true-up period.";
+  assert.equal(mainAsk(r12), r12); // nothing optional: unchanged
 });

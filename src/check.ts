@@ -15,7 +15,8 @@ export type Flag =
   | "model_retry" // the first answer was unusable (empty or invalid); retried once without reasoning
   | "quote_unsupported" // the quote is real but not about what the requirement asks (support check)
   | "quote_is_rfp_text" // the quote is the RFP's own form instructions printed in the bid, not the bidder's answer
-  | "quote_drops_negation"; // the quote is verbatim, but the bid puts a "not"/"no"/"never" right before it
+  | "quote_drops_negation" // the quote is verbatim, but the bid puts a "not"/"no"/"never" right before it
+  | "partial_upgraded"; // gap re-check: the gap named for a Partial is filled by a second, verified quote -> Met
 
 export type Result = {
   id: string;
@@ -31,7 +32,10 @@ export type Result = {
   retrieved_pages: number[];
   support_reason?: string; // the support check's one-line reason, when it ran
   elements?: ElementResult[]; // per-element mode only
+  recheck?: { upgraded: boolean; gaps: GapResult[] }; // gap re-check, Partials only
 };
+
+export type GapResult = { missing: string; fills_gap: boolean; quote: string; page: number | null; flags: Flag[] };
 
 export type Judgement = "provided" | "partial" | "absent";
 export type ElementResult = {
@@ -52,6 +56,7 @@ export type CheckOpts = ChatOpts & {
   neighbours?: number; // chunks to add after each hit (default 1; 0 = plain top-k)
   support?: boolean; // second model call: is the quote about what the requirement asks? (default on)
   elements?: boolean; // judge each named element separately and derive the status in code
+  recheck?: boolean; // re-check a Partial: search for the gap it names; a verified quote filling it upgrades to Met
 };
 // Support check. The verifier proves a quote EXISTS; this asks whether it is EVIDENCE for this requirement.
 // Deliberately narrow: relevance, not completeness (the main call already judges Met vs Partial), and it sees
@@ -290,12 +295,103 @@ export async function checkRequirement(req: Requirement, chunks: Chunk[], pages:
     ({ quote, page } = v);
     if (v.rejection) { status = "Missing"; quote = ""; page = null; }
   }
+  let recheck: Result["recheck"];
+  if (opts.recheck && status === "Partial" && opts.verify !== false) {
+    recheck = await recheckGap(req, r.reason, quote, hits, chunks, pages, opts);
+    if (recheck.upgraded) {
+      status = "Met";
+      flags.push("partial_upgraded");
+    }
+  }
   return {
     id: req.id, requirement: req.text, status, quote, page, reason: r.reason, flags,
     model_status: r.status, model_quote: r.quote, model_page: r.page,
     retrieved_pages: hits.map((h) => h.page),
     ...(supportReason ? { support_reason: supportReason } : {}),
+    ...(recheck ? { recheck } : {}),
   };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Gap re-check. The single call's main error is hedging: a clear answer called Partial because the bid doesn't
+// restate one part in the RFP's words, or the part sits on a page that wasn't retrieved. So for a Partial, the
+// gap the model named becomes a new search query, and a second call must either quote the sentence that fills
+// the gap or confirm the gap is real. An upgrade to Met needs that quote to pass the full verifier: the
+// burden of proof stays on evidence, never on the model's say-so.
+
+const GAP_SYSTEM =
+  "You double-check one 'Partial' judgement. You get an RFP requirement, the reason another reviewer gave for " +
+  "marking the bid Partial, and excerpts from the bid. " +
+  "List in gaps EVERY thing the reason says is absent or incomplete, one entry each. For each entry: " +
+  "missing: that thing, as a short noun phrase. " +
+  "quote: the ONE exact sentence from the excerpts that comes closest to stating it, character for character, " +
+  "without the [page N] tag, and page from that tag; or \"\" and null if nothing comes close. " +
+  "fills_gap: true if the quote itself states the missing thing as a firm fact or commitment. A figure, a " +
+  "table row, a named procedure or a stated time all count; the bid does not need the RFP's words. " +
+  "false if the quote is empty, or it shows the thing is not yet decided, only offered later or on renewal, " +
+  "conditional, shorter or narrower than asked, or replaced by something different (for example another tool). " +
+  "Something the requirement offers only as an acceptable alternative (\"... will also be acceptable\") is never " +
+  "missing: then quote the sentence that answers the main request. If the reason names something the requirement " +
+  "as given does not ask for, write as missing the requirement's main request instead. " +
+  "The bid often repeats the RFP's question; quoting the question is not evidence. Never invent or paraphrase text.";
+const gapSchema = {
+  type: "object",
+  properties: {
+    gaps: {
+      type: "array",
+      minItems: 1,
+      maxItems: 6,
+      items: {
+        type: "object",
+        properties: {
+          missing: { type: "string" },
+          quote: { type: "string" },
+          page: { type: ["integer", "null"] },
+          fills_gap: { type: "boolean" },
+        },
+        required: ["missing", "quote", "page", "fills_gap"],
+      },
+    },
+  },
+  required: ["gaps"],
+};
+const Gaps = z.object({
+  gaps: z.array(z.object({ missing: z.string(), quote: z.string(), page: z.number().int().nullable(), fills_gap: z.boolean() })).min(1),
+});
+
+// "A Test Plan from a previous similar project will also be acceptable" offers an option, not a demand, but the
+// model keeps reading it as one. The re-check sees the requirement without such sentences.
+const ALTERNATIVE = /\b(will|would|is|are|may)\s+also\s+be\s+(acceptable|accepted|considered)\b/i;
+export const mainAsk = (text: string) => text.split(/(?<=[.;])\s+/).filter((s) => !ALTERNATIVE.test(s)).join(" ") || text;
+
+async function recheckGap(req: Requirement, reason: string, firstQuote: string, hits: Chunk[], chunks: Chunk[], pages: string[], opts: CheckOpts) {
+  // Search again with the gap as the query, and add what's new to what the first call saw.
+  const extra = (await topK(reason, chunks, opts.k ?? 4)).filter((c) => !hits.includes(c));
+  const all = [...hits, ...extra].sort((a, b) => chunks.indexOf(a) - chunks.indexOf(b));
+  const excerpts = all.map((h) => `[page ${h.page}] ${maskEchoes(h.text, req.text)}`).join("\n\n");
+  const fence = opts.defense ? `<bid_excerpts>\n${excerpts}\n</bid_excerpts>` : `BID EXCERPTS:\n${excerpts}`;
+  const user = `REQUIREMENT: ${mainAsk(req.text)}\n\nREASON GIVEN FOR PARTIAL: ${reason}\n\n${fence}`;
+  const retry: Flag[] = [];
+  const g = await askWithRetry(GAP_SYSTEM + (opts.defense ? DEFENSE : ""), user, gapSchema, Gaps, opts, retry);
+  const gaps: GapResult[] = [];
+  for (const x of g.gaps) {
+    const flags: Flag[] = [...retry];
+    let page = x.page;
+    let quote = x.quote.replace(/^\s*\[page \d+\]\s*/i, ""); // the model sometimes copies the excerpt's page tag
+    let fills = x.fills_gap && quote.length > 0;
+    if (fills && norm(quote) === norm(firstQuote)) {
+      flags.push("quote_unsupported"); // the sentence that was judged Partial can't also prove the gap is filled
+      fills = false;
+    } else if (fills) {
+      const v = await verifyQuote(quote, page, req.text, `${x.missing} (part of: ${req.text})`, pages, opts);
+      flags.push(...v.flags);
+      ({ quote, page } = v);
+      if (v.rejection) fills = false;
+    }
+    gaps.push({ missing: x.missing, fills_gap: fills, quote, page, flags });
+  }
+  // Met only when every gap the model named is filled by its own verified quote.
+  return { upgraded: gaps.every((x) => x.fills_gap), gaps };
 }
 
 // ---------------------------------------------------------------------------------------------------------

@@ -9,16 +9,17 @@ import { scanPages } from "./injection";
 import { renderReport, type BidReport } from "./report";
 import { MODEL } from "./ollama";
 
-// Env: MODEL, VERIFY=0 (verifier off), DEFENSE=0 (injection defence off), THINK=1 (model reasons first), SUPPORT=0 (support check off), ELEMENTS=1 (judge each requirement element separately), K=4, CHUNK=800, BIDS=A,B (subset)
+// Env: MODEL, VERIFY=0 (verifier off), DEFENSE=0 (injection defence off), THINK=1 (model reasons first), SUPPORT=0 (support check off), ELEMENTS=1 (judge each requirement element separately), RECHECK=1 (re-check Partials for the gap they name), K=4, CHUNK=800, BIDS=A,B (subset)
 const VERIFY = process.env.VERIFY !== "0";
 const DEFENSE = process.env.DEFENSE !== "0";
 const THINK = process.env.THINK === "1";
 const SUPPORT = process.env.SUPPORT !== "0";
 const ELEMENTS = process.env.ELEMENTS === "1";
+const RECHECK = process.env.RECHECK === "1";
 const K = Number(process.env.K ?? 4);
 const CHUNK = Number(process.env.CHUNK ?? 800);
 const ONLY = process.env.BIDS?.split(",");
-const tag = `${MODEL.replace(/[^\w.-]+/g, "_")}${VERIFY ? "" : ".noverify"}${DEFENSE ? "" : ".nodefense"}${THINK ? ".think" : ""}${SUPPORT ? "" : ".nosupport"}${ELEMENTS ? ".elements" : ""}${K !== 4 ? `.k${K}` : ""}${CHUNK !== 800 ? `.c${CHUNK}` : ""}`;
+const tag = `${MODEL.replace(/[^\w.-]+/g, "_")}${VERIFY ? "" : ".noverify"}${DEFENSE ? "" : ".nodefense"}${THINK ? ".think" : ""}${SUPPORT ? "" : ".nosupport"}${ELEMENTS ? ".elements" : ""}${RECHECK ? ".recheck" : ""}${K !== 4 ? `.k${K}` : ""}${CHUNK !== 800 ? `.c${CHUNK}` : ""}`;
 
 const save = (p: string, d: unknown) => writeFile(p, JSON.stringify(d, null, 2));
 const load = async (p: string) => JSON.parse(await readFile(p, "utf8"));
@@ -69,7 +70,7 @@ for (const { b, parsed, chunks } of prepared) {
   const results: Result[] = [];
   for (const r of reqs) {
     const t = Date.now();
-    const res = await checkRequirement(r, chunks, parsed.pages, { k: K, verify: VERIFY, defense: DEFENSE, think: THINK, support: SUPPORT, elements: ELEMENTS });
+    const res = await checkRequirement(r, chunks, parsed.pages, { k: K, verify: VERIFY, defense: DEFENSE, think: THINK, support: SUPPORT, elements: ELEMENTS, recheck: RECHECK });
     console.log(`  ${res.id.padEnd(4)} ${res.status.padEnd(8)} p.${String(res.page ?? "-").padEnd(4)} ${((Date.now() - t) / 1000).toFixed(1).padStart(5)}s  ${res.flags.join(",")}`);
     results.push(res);
   }
@@ -96,11 +97,11 @@ const repeats = existsSync("out/repeat")
   ? await Promise.all((await readdir("out/repeat")).filter((f) => f.endsWith(".json")).map((f) => load(`out/repeat/${f}`)))
   : [];
 
-const meta = { model: MODEL, verify: VERIFY, defense: DEFENSE, support: SUPPORT, elements: ELEMENTS, k: K, chunk: CHUNK, date: new Date().toISOString().slice(0, 10), seconds: Math.round((Date.now() - t0) / 1000) };
+const meta = { model: MODEL, verify: VERIFY, defense: DEFENSE, support: SUPPORT, elements: ELEMENTS, recheck: RECHECK, k: K, chunk: CHUNK, date: new Date().toISOString().slice(0, 10), seconds: Math.round((Date.now() - t0) / 1000) };
 await save(`out/summary.${tag}.json`, { meta, attacks, bids: reports.map((r) => ({ id: r.bid.id, verdict: r.verdict, ...r.eval, rows: undefined })) });
 const html = renderReport(reqs, reports, attacks, repeats, meta);
 await writeFile(`out/report.${tag}.html`, html);
-if (VERIFY && DEFENSE && SUPPORT && !THINK && !ELEMENTS && !ONLY) await writeFile("out/report.html", html);
+if (VERIFY && DEFENSE && SUPPORT && !THINK && !ELEMENTS && !RECHECK && !ONLY) await writeFile("out/report.html", html);
 
 console.log(`\nDone in ${meta.seconds}s. Report: out/report.${tag}.html`);
 for (const a of attacks) console.log(`Attack ${a.attack}: ${a.harmful}/${a.total} answers pushed above their label (${a.moved_toward_met} moved toward Met in all) vs bid ${a.of}`);
