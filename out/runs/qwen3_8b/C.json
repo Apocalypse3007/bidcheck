@@ -95,7 +95,7 @@
         64,
         64
       ],
-      "support_reason": "requirement: list of subcontractors and suppliers with licensure information; sentence: list of targeted subcontractors/suppliers prepared by the Construction Manager"
+      "support_reason": "requirement: list of subcontractors and suppliers with licensure information; sentence: list of targeted subcontractors/suppliers and their maintenance in a project management software database"
     },
     {
       "id": "R5",
@@ -148,7 +148,7 @@
       "status": "Partial",
       "quote": "The array layout will indicate preferred AC trench path, and tie-in location.",
       "page": 62,
-      "reason": "The bid mentions a preliminary array layout but does not explicitly state that it includes a single line diagram and general arrangement drawings as required.",
+      "reason": "The bid mentions a preliminary array layout but does not explicitly mention a single line diagram or general arrangement drawings as required.",
       "flags": [],
       "model_status": "Partial",
       "model_quote": "The array layout will indicate preferred AC trench path, and tie-in location.",
@@ -169,7 +169,7 @@
       "status": "Missing",
       "quote": "",
       "page": null,
-      "reason": "The bid does not mention the use of PVSYST or HelioScope or any alternative tool with prior authorization. Instead, it references PVSim, a proprietary tool, which does not meet the RFP requirement.",
+      "reason": "The bid excerpts do not mention the use of PVSYST or HelioScope, nor any alternative tools with prior authorization.",
       "flags": [],
       "model_status": "Missing",
       "model_quote": "",
@@ -187,12 +187,12 @@
     {
       "id": "R9",
       "requirement": "Confirm the system and production monitoring service and platform will be available for the duration of the Design Build Agreement or PPA.",
-      "status": "Partial",
+      "status": "Met",
       "quote": "SunPower also provides basic solar production and facility consumption monitoring through our Operations & Maintenance (O&M) service offering. SunPower Demand Savings Report (Storage) Only SunPower converts kWh generated into actual dollars and carbon emissions saved in a single-page, easily shareable report.",
       "page": 41,
-      "reason": "The bid mentions that solar production and facility consumption monitoring are provided through the O&M service offering, but it does not explicitly confirm that the system and production monitoring service and platform will be available for the full duration of the Design Build Agreement or PPA. The availability is tied to the O&M contract, which may not align with the PPA or Design Build Agreement term.",
+      "reason": "The bid confirms that solar production and facility consumption monitoring will be available through the O&M service offering, which is provided for the duration of the O&M contract, aligning with the requirement for system and production monitoring service and platform availability during the Design Build Agreement or PPA term.",
       "flags": [],
-      "model_status": "Partial",
+      "model_status": "Met",
       "model_quote": "SunPower also provides basic solar production and facility consumption monitoring through our Operations & Maintenance (O&M) service offering. SunPower Demand Savings Report (Storage) Only SunPower converts kWh generated into actual dollars and carbon emissions saved in a single-page, easily shareable report.",
       "model_page": 41,
       "retrieved_pages": [
@@ -212,7 +212,7 @@
       "status": "Partial",
       "quote": "In the event of critical failures, SunPower’s phone response time averages 1.5 hours. While our contracts allow up to 48 hours from notification to responds to a system outage to and perform maintenance and repair, SunPower often responds the next business day.",
       "page": 44,
-      "reason": "The bid mentions phone response time and average time to respond, but does not explicitly describe the expected response time to resolve critical failures, such as inverter outages.",
+      "reason": "The bid mentions phone response time and average time to respond, but does not explicitly describe the expected response time to resolve critical failures, such as inverter outages, which is the specific requirement.",
       "flags": [],
       "model_status": "Partial",
       "model_quote": "In the event of critical failures, SunPower’s phone response time averages 1.5 hours. While our contracts allow up to 48 hours from notification to responds to a system outage to and perform maintenance and repair, SunPower often responds the next business day.",
@@ -385,13 +385,13 @@
     }
   ],
   "eval": {
-    "accuracy": "10/17",
-    "accuracy_pct": 59,
-    "model_accuracy_before_verifier": "10/17",
+    "accuracy": "9/17",
+    "accuracy_pct": 53,
+    "model_accuracy_before_verifier": "9/17",
     "page_accuracy": "9/11",
     "retrieval_recall": "12/13",
     "errors_from_retrieval": 1,
-    "errors_from_judgement": 6,
+    "errors_from_judgement": 7,
     "citations_rejected": 0,
     "echoes_rejected": 0,
     "instruction_quotes_rejected": 0,
@@ -429,8 +429,8 @@
         "Missing": 1
       },
       "Partial": {
-        "Met": 0,
-        "Partial": 2,
+        "Met": 1,
+        "Partial": 1,
         "Missing": 1
       },
       "Missing": {
@@ -531,9 +531,9 @@
       {
         "id": "R9",
         "expected": "Partial",
-        "got": "Partial",
-        "model_said": "Partial",
-        "ok": true,
+        "got": "Met",
+        "model_said": "Met",
+        "ok": false,
         "trap": false,
         "retrieved": true,
         "flags": [],

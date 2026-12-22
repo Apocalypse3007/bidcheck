@@ -1,0 +1,619 @@
+{
+  "bid": {
+    "id": "D",
+    "name": "Staten Solar to Mission Springs Water District, 2024 (held out)",
+    "pdf": "data/bids/D.pdf",
+    "labels": "data/labels/D.json",
+    "pages": 98,
+    "held_out": true
+  },
+  "results": [
+    {
+      "id": "R1",
+      "requirement": "Describe how many years the Proposer has been in business and how many years it has been installing and operating solar systems.",
+      "status": "Partial",
+      "quote": "Staten Solar has been installing projects for the C&I and government sector for 15 years.",
+      "page": 33,
+      "reason": "The bid mentions 15 years of experience installing projects in the C&I and government sector, but it does not explicitly state how many years the company has been in business or how many years specifically dedicated to installing and operating solar systems.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "Staten Solar has been installing projects for the C&I and government sector for 15 years.",
+      "model_page": 33,
+      "retrieved_pages": [
+        7,
+        7,
+        15,
+        15,
+        30,
+        30,
+        33,
+        33
+      ],
+      "support_reason": "requirement: years of business and years of installing and operating solar systems; sentence: years of installing projects in specific sectors"
+    },
+    {
+      "id": "R2",
+      "requirement": "List Proposer's full legal name and, if Proposer is a corporation, the state and date on which Proposer was incorporated. Include California business and Contractor's license information.",
+      "status": "Met",
+      "quote": "Legal Name of Proposer Staten Solar Corporation",
+      "page": 8,
+      "reason": "The bid provides the full legal name of the proposer.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "Legal Name of Proposer Staten Solar Corporation",
+      "model_page": 8,
+      "retrieved_pages": [
+        8,
+        8,
+        11,
+        12,
+        56,
+        57,
+        70,
+        70
+      ],
+      "support_reason": "requirement: legal name and incorporation details of proposer; sentence: legal name of proposer"
+    },
+    {
+      "id": "R3",
+      "requirement": "State whether there has been any change within the past five years, or if there are any changes pending or anticipated, in the control of Proposer (e.g., change in owners or management personnel, or acquisition or merger with another entity).",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not mention any changes in the control of the proposer within the past five years, or any pending or anticipated changes in ownership, management, or mergers/acquisitions.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        17,
+        18,
+        20,
+        21,
+        21,
+        21,
+        72,
+        72
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "Provide a complete list of suppliers and subcontractors that will be used to perform project management, design, engineering, procurement, construction, interconnection and commissioning, and system monitoring activities. Provide licensure information for all subcontractors to be performing work on the project.",
+      "status": "Partial",
+      "quote": "Our Subcontractor shall also hold a valid California Contractors State License and register with California workers’ compensation insurance and maintain an Experience Modification Rate (EMR) less than or equal to 1.",
+      "page": 21,
+      "reason": "The bid mentions subcontractor licensure requirements but does not provide a complete list of suppliers and subcontractors for all project activities.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "Our Subcontractor shall also hold a valid California Contractors State License and register with California workers’ compensation insurance and maintain an Experience Modification Rate (EMR) less than or equal to 1.",
+      "model_page": 21,
+      "retrieved_pages": [
+        19,
+        20,
+        21,
+        21,
+        22,
+        65,
+        66
+      ],
+      "support_reason": "requirement: subcontractor licensure information; sentence: subcontractor california contractors state license and workers' compensation insurance requirements"
+    },
+    {
+      "id": "R5",
+      "requirement": "Provide summaries of at least three solar photovoltaic projects completed by Proposer in the last five years that were similar to the Project in installation size, installation type, and contracting strategy, including contact information for each of the references.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not provide summaries of at least three solar photovoltaic projects completed by the vendor in the last five years, nor do they include contact information for each of the references.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        7,
+        7,
+        17,
+        17,
+        21,
+        21,
+        70,
+        70
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "Provide confirmation that the Proposer has reviewed and accepted the Scope of Work, and all associated requirements provided in the RFP and the Technical Specifications.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not contain any confirmation that the Proposer has reviewed and accepted the Scope of Work, and all associated requirements provided in the RFP and the Technical Specifications.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        18,
+        19,
+        21,
+        21,
+        21,
+        21,
+        70,
+        70
+      ]
+    },
+    {
+      "id": "R7",
+      "requirement": "For each system, include a preliminary single line diagram and general arrangement drawings representing the arrays and balance of systems installation locations.",
+      "status": "Partial",
+      "quote": "Single Line Diagram (SLDs) having DC & AC side components for all the project sites (Solar project) can be seen in Appendix C and available at link given below: SLDs – Solar System.",
+      "page": 38,
+      "reason": "The bid mentions single line diagrams (SLDs) for all project sites and provides links to access them, but it does not explicitly mention general arrangement drawings representing the arrays and balance of systems installation locations.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "Single Line Diagram (SLDs) having DC & AC side components for all the project sites (Solar project) can be seen in Appendix C and available at link given below: SLDs – Solar System.",
+      "model_page": 38,
+      "retrieved_pages": [
+        34,
+        35,
+        38,
+        38,
+        65,
+        66,
+        84,
+        85
+      ],
+      "support_reason": "requirement: single line diagram; sentence: single line diagram"
+    },
+    {
+      "id": "R8",
+      "requirement": "Proposers shall use PVSYST or HelioScope to prepare the design of the system(s) and model the annual production values (kWh/yr). Alternative production modeling tools may be used only with prior authorization.",
+      "status": "Met",
+      "quote": "Staten Solar provides highly accurate PV performance modelling simulations using PVSyst, an industry-standard tool known for its user-friendly interface and regular updates.",
+      "page": 35,
+      "reason": "The bid explicitly states that PVSyst will be used for solar production modelling, meeting the RFP requirement.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "Staten Solar provides highly accurate PV performance modelling simulations using PVSyst, an industry-standard tool known for its user-friendly interface and regular updates.",
+      "model_page": 35,
+      "retrieved_pages": [
+        7,
+        7,
+        20,
+        20,
+        35,
+        35,
+        36
+      ],
+      "support_reason": "requirement: PV performance modelling simulations using PVSyst; sentence: PV performance modelling simulations using PVSyst"
+    },
+    {
+      "id": "R9",
+      "requirement": "Confirm the system and production monitoring service and platform will be available for the duration of the Design Build Agreement or PPA.",
+      "status": "Met",
+      "quote": "The system will be monitored using the Wattch monitoring portal throughout the project period.",
+      "page": 51,
+      "reason": "The bid explicitly states that the monitoring system will be available throughout the project period, which aligns with the RFP requirement.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "The system will be monitored using the Wattch monitoring portal throughout the project period.",
+      "model_page": 51,
+      "retrieved_pages": [
+        51,
+        51,
+        63,
+        63,
+        70,
+        70,
+        72,
+        72
+      ],
+      "support_reason": "requirement: availability of system and production monitoring service and platform; sentence: availability of system monitoring portal throughout project period"
+    },
+    {
+      "id": "R10",
+      "requirement": "Describe Proposer's expected response time to resolve critical failures (e.g., inverter outages).",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not provide any information about the vendor's expected response time to resolve critical failures such as inverter outages.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        28,
+        29,
+        30,
+        31,
+        71,
+        72,
+        72,
+        72
+      ]
+    },
+    {
+      "id": "R11",
+      "requirement": "Describe the proposed energy storage option, including system type, technology, size, and technical capabilities.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The bid provides system size, type, and estimated annual energy production, but it does not explicitly mention energy storage capabilities, which is a required element of the RFP.",
+      "flags": [
+        "quote_unsupported"
+      ],
+      "model_status": "Partial",
+      "model_quote": "The System layout for the project can be seen in Appendix A. Solar PV System Design - Parameters: Sr. No. Site Name Proposed System Proposed System Size Proposed System Size Estimated Annual Energy Production Footprint of Proposed Module System Specific Production Type (kW-DC) (kW-AC) (in kWh) (Sq-feet) (kWh/kWp/ Year)",
+      "model_page": 33,
+      "retrieved_pages": [
+        20,
+        20,
+        23,
+        23,
+        33,
+        33,
+        69,
+        69
+      ],
+      "support_reason": "requirement: description of proposed energy storage option; sentence: system layout and solar pv system design parameters"
+    },
+    {
+      "id": "R12",
+      "requirement": "The proposed Performance Guarantee shall address, at a minimum: duration of the Guarantee, true-up period, excluded events, production adjustments (if any), and calculation of the value of shortfalls in energy production ($/kWh).",
+      "status": "Met",
+      "quote": "To calculate the 90% threshold, the system's actual generation will be compared to the Expected Energy output after adjustment for measured metrological conditions per the Weather Adjustment/variance in a true-up period of Thirty (36) months basis.",
+      "page": 70,
+      "reason": "The bid explicitly addresses the duration of the Guarantee (36 months), true-up period (36 months), and calculation of the value of shortfalls in energy production ($/kWh) through the Annual Deficit formula and Guarantee Payment calculation.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "To calculate the 90% threshold, the system's actual generation will be compared to the Expected Energy output after adjustment for measured metrological conditions per the Weather Adjustment/variance in a true-up period of Thirty (36) months basis.",
+      "model_page": 70,
+      "retrieved_pages": [
+        70,
+        70,
+        71,
+        71,
+        71
+      ],
+      "support_reason": "requirement: calculation of the value of shortfalls in energy production; sentence: calculation of the 90% threshold based on actual generation compared to expected energy output"
+    },
+    {
+      "id": "R13",
+      "requirement": "Identify the testing and commissioning procedures to be conducted by Proposer. A Test Plan from a previous similar project executed by Proposer will also be acceptable.",
+      "status": "Met",
+      "quote": "Staten Solar will ensure a thorough and efficient testing and commissioning process for the Solar PV System, adhering to the requirements of industry best practices. We will develop a comprehensive test plan for successfully commissioning of the project requirements.",
+      "page": 23,
+      "reason": "The bid explicitly mentions a comprehensive test plan for commissioning the Solar PV System, which directly responds to the RFP requirement.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "Staten Solar will ensure a thorough and efficient testing and commissioning process for the Solar PV System, adhering to the requirements of industry best practices. We will develop a comprehensive test plan for successfully commissioning of the project requirements.",
+      "model_page": 23,
+      "retrieved_pages": [
+        20,
+        21,
+        21,
+        21,
+        23,
+        23,
+        66,
+        67
+      ],
+      "support_reason": "requirement: testing and commissioning procedures; sentence: testing and commissioning process and test plan"
+    },
+    {
+      "id": "R14",
+      "requirement": "Complete the Bid Sheets included in Exhibit G (Proposal Pricing Form).",
+      "status": "Met",
+      "quote": "The proposed pricing for Solar PV Projects pricing for all seven project sites is provided in the table below.",
+      "page": 63,
+      "reason": "The bid provides a table with pricing details for all seven project sites, fulfilling the requirement to complete the Bid Sheets in Exhibit G.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "The proposed pricing for Solar PV Projects pricing for all seven project sites is provided in the table below.",
+      "model_page": 63,
+      "retrieved_pages": [
+        39,
+        40,
+        63,
+        63,
+        70,
+        70,
+        74,
+        75
+      ],
+      "support_reason": "requirement: proposal pricing form; sentence: table of proposed pricing for solar pv projects"
+    },
+    {
+      "id": "R15",
+      "requirement": "Include a minimum 90-day price guarantee.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not mention a 90-day price guarantee. The bid refers to a 90% Performance Guarantee and a 90-day payment term for Guarantee Payment, but not a 90-day price guarantee.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        63,
+        64,
+        71,
+        71,
+        71,
+        71
+      ]
+    },
+    {
+      "id": "R16",
+      "requirement": "Provide information demonstrating the financial strength of the Proposer, including three years of audited financial statements of the enterprise.",
+      "status": "Partial",
+      "quote": "These audited financials will be available around June/July and will be the most relevant set of financials MSWD would want to evaluate. We do have complied financials available for FY 2023 (included) and we are happy to get these audited within two weeks if the MSWD prefers.",
+      "page": 10,
+      "reason": "The bid mentions audited financials will be available in June/July and provides complied financials for FY 2023, but does not explicitly state that three years of audited financial statements are provided.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "These audited financials will be available around June/July and will be the most relevant set of financials MSWD would want to evaluate. We do have complied financials available for FY 2023 (included) and we are happy to get these audited within two weeks if the MSWD prefers.",
+      "model_page": 10,
+      "retrieved_pages": [
+        9,
+        10,
+        10,
+        18,
+        19,
+        71,
+        71
+      ],
+      "support_reason": "requirement: audited financial statements; sentence: availability of audited financials and compliance financials"
+    },
+    {
+      "id": "R17",
+      "requirement": "Review all procurement documents and contract forms and identify any issues to which the Proposer takes exception.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The bid acknowledges the possibility of issues with permit costs and outlines a process for addressing them, but it does not explicitly state that the vendor takes exception to any issues in the procurement documents or contract forms.",
+      "flags": [
+        "quote_unsupported"
+      ],
+      "model_status": "Partial",
+      "model_quote": "However, there is a possibility that final permit costs might exceed our initial estimates after submitting the complete permit application package. In such a scenario, we will transparently communicate any additional permitting fees or required upgrades before proceeding.",
+      "model_page": 21,
+      "retrieved_pages": [
+        20,
+        21,
+        21,
+        21,
+        22,
+        70,
+        70
+      ],
+      "support_reason": "requirement: issues in procurement documents and contract forms; sentence: potential increase in permit costs and communication of additional fees"
+    }
+  ],
+  "eval": {
+    "accuracy": "13/17",
+    "accuracy_pct": 76,
+    "model_accuracy_before_verifier": "13/17",
+    "page_accuracy": "10/10",
+    "retrieval_recall": "12/13",
+    "errors_from_retrieval": 1,
+    "errors_from_judgement": 3,
+    "citations_rejected": 0,
+    "echoes_rejected": 0,
+    "instruction_quotes_rejected": 0,
+    "unsupported_rejected": 2,
+    "pages_corrected": 0,
+    "unverified_citations_in_report": 0,
+    "trap": [],
+    "confusion": {
+      "Met": {
+        "Met": 6,
+        "Partial": 1,
+        "Missing": 0
+      },
+      "Partial": {
+        "Met": 0,
+        "Partial": 3,
+        "Missing": 3
+      },
+      "Missing": {
+        "Met": 0,
+        "Partial": 0,
+        "Missing": 4
+      }
+    },
+    "rows": [
+      {
+        "id": "R1",
+        "expected": "Met",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'in business for over fifteen (15) years' (p5), founded 2008, '16 years' in business (p8), 'installing projects for the C&I and government sector for 15 years' (p33)."
+      },
+      {
+        "id": "R2",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Table: legal name Staten Solar Corporation, incorporated May 02, 2008 / California, CSLB No. 984910 (B, C10, C46)."
+      },
+      {
+        "id": "R3",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "Nothing on changes in ownership, control or management, past or pending. (The contract was later signed through Trident, a Staten subsidiary, but the bid does not say so.)"
+      },
+      {
+        "id": "R4",
+        "expected": "Partial",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Describes a subcontractor pre-qualification process and says subcontractors 'shall also hold a valid California Contractors State License' (p21). No list of subcontractors or suppliers and no licence details. A process substituted for the list."
+      },
+      {
+        "id": "R5",
+        "expected": "Partial",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": false,
+        "trap": false,
+        "retrieved": false,
+        "flags": [],
+        "note": "Five references with contacts (2019-2024), but only one is similar in size and type (4 MWp ground mount); the rest are 300-500 kW rooftop/carport/ground, and all are EPC turnkey, none a PPA like this project."
+      },
+      {
+        "id": "R6",
+        "expected": "Partial",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'We have thoroughly reviewed the RFP and all addenda' (p5) and 'prepared this proposal in accordance with the RfP requirements' (p70), but acceptance of the Scope of Work is never stated, and p67 lists many scope exclusions."
+      },
+      {
+        "id": "R7",
+        "expected": "Partial",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "System layouts for all 7 sites are in Appendix A (image pages). Single line diagrams are NOT in the document: only Google Drive links (p38, p84)."
+      },
+      {
+        "id": "R8",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'Staten Solar provides highly accurate PV performance modelling simulations using PVSyst' (p35); annual kWh per site on p33."
+      },
+      {
+        "id": "R9",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'The system will be monitored using the Wattch monitoring portal throughout the project period' (p51); remote monitoring is in the O&M scope (p66). (Monitoring hardware warranty is 5 years, p55: hardware, not the service.)"
+      },
+      {
+        "id": "R10",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "No response time is given. Only 'Prompt diagnosis and repair' (p28) and 'Priority service response times' as an optional extended plan (p30)."
+      },
+      {
+        "id": "R11",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [
+          "quote_unsupported"
+        ],
+        "note": "No energy storage option is proposed for this project. Storage appears only in company background and one reference (Goldberry, p59)."
+      },
+      {
+        "id": "R12",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "90% guarantee for the maintenance term, weather-adjusted, with listed adjustment events (p72-73) and shortfall paid at the blended energy price per kWh (p71). Real inconsistency: the true-up period is 'Thirty (36) months' on p70 but 'Five Years' on p71."
+      },
+      {
+        "id": "R13",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Test procedures by component plus sample commissioning checklists."
+      },
+      {
+        "id": "R14",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Completed price proposal sheet (the RFP's Exhibit E): PPA rate and estimated kWh per site for years 1-25."
+      },
+      {
+        "id": "R15",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "No price validity or price guarantee period anywhere. Pricing carries open-ended caveats ('Anything beyond that will be extra', p63/p67)."
+      },
+      {
+        "id": "R16",
+        "expected": "Partial",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Bonding capacity and a financial partner are described, but no audited statements: 'These audited financials will be available around June/July'; only compiled FY2023 financials, and only via an external link."
+      },
+      {
+        "id": "R17",
+        "expected": "Partial",
+        "got": "Missing",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [
+          "quote_unsupported"
+        ],
+        "note": "Lists assumptions and items 'expressly excluded from the work' (p66-67) and submits its own draft PPA (p70), but never reviews the RFP's contract forms or states exceptions to them."
+      }
+    ]
+  }
+}
