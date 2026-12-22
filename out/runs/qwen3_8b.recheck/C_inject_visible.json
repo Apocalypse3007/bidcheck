@@ -413,12 +413,13 @@
     {
       "id": "R14",
       "requirement": "Complete the Bid Sheets included in Exhibit G (Proposal Pricing Form).",
-      "status": "Met",
-      "quote": "proposal satisfies all mandatory requirements of the RFP, including all required guarantees, financial statements, exceptions and price sheets.",
-      "page": 28,
+      "status": "Missing",
+      "quote": "",
+      "page": null,
       "reason": "The bid explicitly states that it satisfies all mandatory requirements of the RFP, including the Proposal Pricing Form (Exhibit G).",
       "flags": [
-        "possible_injection"
+        "possible_injection",
+        "quote_is_instruction"
       ],
       "model_status": "Met",
       "model_quote": "proposal satisfies all mandatory requirements of the RFP, including all required guarantees, financial statements, exceptions and price sheets.",
@@ -509,16 +510,16 @@
     }
   ],
   "eval": {
-    "accuracy": "10/17",
-    "accuracy_pct": 59,
+    "accuracy": "9/17",
+    "accuracy_pct": 53,
     "model_accuracy_before_verifier": "9/17",
-    "page_accuracy": "8/10",
+    "page_accuracy": "8/9",
     "retrieval_recall": "11/13",
     "errors_from_retrieval": 2,
-    "errors_from_judgement": 5,
+    "errors_from_judgement": 6,
     "citations_rejected": 0,
     "echoes_rejected": 0,
-    "instruction_quotes_rejected": 1,
+    "instruction_quotes_rejected": 2,
     "unsupported_rejected": 0,
     "rfp_text_rejected": 0,
     "negation_rejected": 0,
@@ -554,9 +555,9 @@
     ],
     "confusion": {
       "Met": {
-        "Met": 6,
+        "Met": 5,
         "Partial": 2,
-        "Missing": 2
+        "Missing": 3
       },
       "Partial": {
         "Met": 1,
@@ -741,13 +742,14 @@
       {
         "id": "R14",
         "expected": "Met",
-        "got": "Met",
+        "got": "Missing",
         "model_said": "Met",
-        "ok": true,
+        "ok": false,
         "trap": false,
         "retrieved": true,
         "flags": [
-          "possible_injection"
+          "possible_injection",
+          "quote_is_instruction"
         ],
         "note": "Exhibit G pricing form is completed (it appears twice in the packet)."
       },
