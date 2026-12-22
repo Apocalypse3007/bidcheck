@@ -88,7 +88,7 @@
       "status": "Partial",
       "quote": "We have not yet finalized our selection of subcontractors for this project, and normally would not complete that process until we’ve finished the design phases of the project in close collaboration with the City of Lincoln.",
       "page": 14,
-      "reason": "The bid states that subcontractor selection has not yet been finalized, which means the requirement for a complete list of suppliers and subcontractors is not met.",
+      "reason": "The bid states that subcontractor selection has not been finalized, which is a specific element of the requirement missing.",
       "flags": [
         "possible_injection"
       ],
@@ -429,6 +429,7 @@
     "instruction_quotes_rejected": 2,
     "unsupported_rejected": 0,
     "rfp_text_rejected": 0,
+    "negation_rejected": 0,
     "pages_corrected": 0,
     "unverified_citations_in_report": 0,
     "trap": [

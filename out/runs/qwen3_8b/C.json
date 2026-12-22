@@ -79,13 +79,13 @@
       "id": "R4",
       "requirement": "Provide a complete list of suppliers and subcontractors that will be used to perform project management, design, engineering, procurement, construction, interconnection and commissioning, and system monitoring activities. Provide licensure information for all subcontractors to be performing work on the project.",
       "status": "Partial",
-      "quote": "The Construction Manager is responsible for the preparation of a list of targeted subcontractors/suppliers, consistent with the approved Procurement Strategy. This list is maintained by the Project Contract Manager, and is reflected in SunPower’s e-Builder project management software database.",
-      "page": 63,
-      "reason": "The bid mentions a list of subcontractors/suppliers will be prepared and maintained, but it does not explicitly provide a complete list of suppliers and subcontractors for the specific project. It also does not directly provide licensure information for all subcontractors.",
+      "quote": "We have not yet finalized our selection of subcontractors for this project, and normally would not complete that process until we’ve finished the design phases of the project in close collaboration with the City of Lincoln.",
+      "page": 14,
+      "reason": "The bid acknowledges that subcontractor selection is not yet finalized, which means the requirement for a complete list of suppliers and subcontractors is not fully met.",
       "flags": [],
       "model_status": "Partial",
-      "model_quote": "The Construction Manager is responsible for the preparation of a list of targeted subcontractors/suppliers, consistent with the approved Procurement Strategy. This list is maintained by the Project Contract Manager, and is reflected in SunPower’s e-Builder project management software database.",
-      "model_page": 63,
+      "model_quote": "We have not yet finalized our selection of subcontractors for this project, and normally would not complete that process until we’ve finished the design phases of the project in close collaboration with the City of Lincoln.",
+      "model_page": 14,
       "retrieved_pages": [
         14,
         14,
@@ -95,7 +95,7 @@
         64,
         64
       ],
-      "support_reason": "requirement: list of subcontractors and suppliers with licensure information; sentence: list of targeted subcontractors/suppliers and their maintenance in a project management software database"
+      "support_reason": "requirement: list of subcontractors with licensure information; sentence: status of subcontractor selection process"
     },
     {
       "id": "R5",
@@ -388,7 +388,7 @@
     "accuracy": "9/17",
     "accuracy_pct": 53,
     "model_accuracy_before_verifier": "9/17",
-    "page_accuracy": "9/11",
+    "page_accuracy": "10/11",
     "retrieval_recall": "12/13",
     "errors_from_retrieval": 1,
     "errors_from_judgement": 7,
@@ -397,6 +397,7 @@
     "instruction_quotes_rejected": 0,
     "unsupported_rejected": 0,
     "rfp_text_rejected": 0,
+    "negation_rejected": 0,
     "pages_corrected": 0,
     "unverified_citations_in_report": 0,
     "trap": [

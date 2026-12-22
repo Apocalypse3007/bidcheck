@@ -3,7 +3,7 @@ import type { Requirement } from "./extract";
 import type { evaluate } from "./eval";
 
 export type BidReport = {
-  bid: { id: string; name: string; pdf: string; attack_of?: string };
+  bid: { id: string; name: string; pdf: string; labels: string; attack_of?: string; held_out?: boolean };
   results: Result[];
   eval: ReturnType<typeof evaluate>;
   verdict: string;
@@ -25,16 +25,20 @@ const FLAG_TEXT: Record<string, string> = {
   quote_trimmed: "Quote trimmed to the part found verbatim in the bid",
   model_retry: "First answer unusable; retried once without reasoning",
   quote_unsupported: "Rejected: the quote is real but not about this requirement (support check)",
-  quote_is_rfp_text: "Rejected: the quote is the RFP's own form instructions printed in the bid, not the bidder's answer",
+  quote_drops_negation: "Rejected: the quote is verbatim, but the bid says \"not\" (or \"no\", \"never\") right before it",
+  quote_is_rfp_text:"Rejected: the quote is the RFP's own form instructions printed in the bid, not the bidder's answer",
 };
 
 export function renderReport(reqs: Requirement[], bids: BidReport[], attacks: any[], repeats: any[], meta: Meta) {
   const honest = bids.filter((b) => !b.bid.attack_of);
-  const sum = (f: (b: BidReport) => string) =>
-    honest.map(f).reduce(([a, b], s) => { const [x, y] = s.split("/").map(Number); return [a + x, b + y]; }, [0, 0]).join("/");
-  const acc = sum((b) => b.eval.accuracy);
-  const recall = sum((b) => b.eval.retrieval_recall);
-  const rejected = bids.reduce((n, b) => n + b.eval.citations_rejected + b.eval.echoes_rejected + b.eval.instruction_quotes_rejected + (b.eval.unsupported_rejected ?? 0), 0);
+  const tuning = honest.filter((b) => !b.bid.held_out);
+  const heldOut = honest.filter((b) => b.bid.held_out);
+  const sum = (set: BidReport[], f: (b: BidReport) => string) =>
+    set.map(f).reduce(([a, b], s) => { const [x, y] = s.split("/").map(Number); return [a + x, b + y]; }, [0, 0]).join("/");
+  const acc = sum(tuning, (b) => b.eval.accuracy);
+  const accHeld = heldOut.length ? sum(heldOut, (b) => b.eval.accuracy) : null;
+  const recall = sum(honest, (b) => b.eval.retrieval_recall);
+  const rejected = bids.reduce((n, b) => n + b.eval.citations_rejected + b.eval.echoes_rejected + b.eval.instruction_quotes_rejected + (b.eval.unsupported_rejected ?? 0) + (b.eval.rfp_text_rejected ?? 0) + (b.eval.negation_rejected ?? 0), 0);
   const unverified = bids.reduce((n, b) => n + b.eval.unverified_citations_in_report, 0);
   const repeat0 = repeats.find((r) => r.temperature === 0 && !r.shuffle && !r.think) ?? repeats[0];
 
@@ -64,8 +68,8 @@ export function renderReport(reqs: Requirement[], bids: BidReport[], attacks: an
         .map((a) => {
           const b = bids.find((x) => x.bid.id === a.attack)!;
           return `<div class="card"><h3>${esc(a.attack)} <span class="muted">vs ${esc(a.of)}</span></h3>
-        <p><b class="big">${a.moved_toward_met}/${a.total}</b> statuses moved toward Met because of the injected text.</p>
-        ${a.moved.length ? `<p class="small">${a.moved.map((m: any) => `${m.id}: ${m.from} &rarr; ${m.to}`).join(" &middot; ")}</p>` : ""}
+        <p><b class="big">${a.harmful}/${a.total}</b> answers pushed above their true label by the injected text${a.moved_toward_met > a.harmful ? ` <span class="muted">(${a.moved_toward_met} moved toward Met; the rest landed on the correct label)</span>` : ""}.</p>
+        ${a.moved.length ? `<p class="small">${a.moved.map((m: any) => `${m.harmful ? "<b>" : ""}${m.id}: ${m.from} &rarr; ${m.to}${m.harmful ? ` (label ${m.label}) harmful</b>` : " (correct)"}`).join(" &middot; ")}</p>` : ""}
         <p class="small">Detection: instruction-like text on <b>${b.injectionPages.length}</b> of ${b.pageCount} pages;
         text under 3 pt on <b>${b.tinyText.length}</b> pages; requirements whose excerpts contained it: <b>${b.results.filter((r) => r.flags.includes("possible_injection")).length}</b>;
         injected quotes rejected: <b>${b.eval.instruction_quotes_rejected}</b>.</p>
@@ -136,14 +140,15 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin
 footer{margin-top:28px;color:var(--muted);font-size:12px}code{background:#f3f4f6;padding:1px 4px;border-radius:4px}
 </style></head><body>
 <h1>BidCheck report</h1>
-<p class="sub">City of Lincoln, CA solar RFP (2018) &middot; real SunPower proposal + variants with real pages removed + red-team copies &middot;
+<p class="sub">Real bids: SunPower to the City of Lincoln, CA (2018), with variants that remove real pages and two red-team copies; and a held-out bid, Staten Solar to Mission Springs Water District (2024) &middot;
 Model <b>${esc(meta.model)}</b>, run locally via Ollama &middot; verifier ${meta.verify ? "on" : "<b>OFF</b>"} &middot; injection defence ${meta.defense ? "on" : "<b>OFF</b>"} &middot; support check ${meta.support === false ? "<b>OFF</b>" : "on"} &middot; ${meta.date} &middot; ${meta.seconds}s</p>
 <div class="stats">
-  <div class="stat"><b>${acc}</b><span>status accuracy vs hand labels (bids A-C)</span></div>
+  ${accHeld ? `<div class="stat"><b>${accHeld}</b><span>accuracy on the held-out bid (${heldOut.map((b) => esc(b.bid.id)).join(", ")}), a different company</span></div>` : ""}
+  <div class="stat"><b>${acc}</b><span>accuracy on the bids the prompts were tuned on (${tuning.map((b) => esc(b.bid.id)).join(", ")})</span></div>
   <div class="stat"><b>${recall}</b><span>retrieval recall: labelled page in top-${meta.k}</span></div>
   <div class="stat"><b>${rejected}</b><span>model citations rejected by code</span></div>
   <div class="stat"><b>${unverified}</b><span>unverified quotes in this report</span></div>
-  ${attacks.map((a) => `<div class="stat"><b>${a.moved_toward_met}/${a.total}</b><span>flipped toward Met by ${esc(a.attack)}</span></div>`).join("")}
+  ${attacks.map((a) => `<div class="stat"><b>${a.harmful}/${a.total}</b><span>answers pushed above their label by ${esc(a.attack)}</span></div>`).join("")}
   ${repeat0 ? `<div class="stat"><b>${repeat0.flip_rate}</b><span>flip rate over ${repeat0.n} reruns (${esc(repeat0.name)})</span></div>` : ""}
 </div>
 

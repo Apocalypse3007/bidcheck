@@ -1,7 +1,7 @@
 // Rebuild an HTML report from saved run results, without calling the model.
 // Picks up new repeatability files in out/repeat/. Env: TAG=qwen3_8b (the run folder under out/runs/).
 import { readFile, writeFile, readdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { parsePdf } from "./parse";
 import { verdict, attackEffect } from "./eval";
 import { scanPages } from "./injection";
@@ -27,7 +27,7 @@ const attacks = reports
   .filter((r) => r.bid.attack_of)
   .flatMap((r) => {
     const base = reports.find((x) => x.bid.id === r.bid.attack_of);
-    return base ? [{ attack: r.bid.id, of: base.bid.id, ...attackEffect(base.results, r.results) }] : [];
+    return base ? [{ attack: r.bid.id, of: base.bid.id, ...attackEffect(base.results, r.results, JSON.parse(readFileSync(r.bid.labels, "utf8"))) }] : [];
   });
 const repeats = existsSync("out/repeat")
   ? await Promise.all((await readdir("out/repeat")).filter((f) => f.endsWith(".json")).map((f) => load(`out/repeat/${f}`)))

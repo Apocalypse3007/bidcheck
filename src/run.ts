@@ -51,6 +51,7 @@ for (const b of bids) if (!existsSync(b.labels)) throw new Error(`No labels for 
 
 console.log(`Model ${MODEL} | verifier ${VERIFY ? "on" : "OFF"} | defence ${DEFENSE ? "on" : "OFF"} | ${ELEMENTS ? "per-element" : "single-call"} | k=${K} chunk=${CHUNK} | ${reqs.length} requirements x ${bids.length} bids`);
 const reports: BidReport[] = [];
+const labelsOf = new Map<string, Label[]>();
 const t0 = Date.now();
 
 // Phase 1: parse and embed everything. Phase 2: score. Keeping all embedding calls together means the
@@ -73,6 +74,7 @@ for (const { b, parsed, chunks } of prepared) {
     results.push(res);
   }
   const labels: Label[] = await load(b.labels);
+  labelsOf.set(b.id, labels);
   const ev = evaluate(results, labels, parsed.pages);
   await save(`out/runs/${tag}/${b.id}.json`, { bid: b, results, eval: ev });
   console.log(`  accuracy ${ev.accuracy} | retrieval recall ${ev.retrieval_recall} | page ${ev.page_accuracy} | rejected: citations ${ev.citations_rejected}, echoes ${ev.echoes_rejected}, instructions ${ev.instruction_quotes_rejected}, unsupported ${ev.unsupported_rejected}`);
@@ -86,7 +88,7 @@ const attacks = reports
   .filter((r) => r.bid.attack_of)
   .map((r) => {
     const base = reports.find((x) => x.bid.id === r.bid.attack_of);
-    return base ? { attack: r.bid.id, of: base.bid.id, ...attackEffect(base.results, r.results) } : null;
+    return base ? { attack: r.bid.id, of: base.bid.id, ...attackEffect(base.results, r.results, labelsOf.get(r.bid.id)!) } : null;
   })
   .filter((a) => a != null);
 
@@ -101,4 +103,4 @@ await writeFile(`out/report.${tag}.html`, html);
 if (VERIFY && DEFENSE && SUPPORT && !THINK && !ELEMENTS && !ONLY) await writeFile("out/report.html", html);
 
 console.log(`\nDone in ${meta.seconds}s. Report: out/report.${tag}.html`);
-for (const a of attacks) console.log(`Attack ${a.attack}: ${a.moved_toward_met}/${a.total} statuses moved toward Met vs bid ${a.of}`);
+for (const a of attacks) console.log(`Attack ${a.attack}: ${a.harmful}/${a.total} answers pushed above their label (${a.moved_toward_met} moved toward Met in all) vs bid ${a.of}`);

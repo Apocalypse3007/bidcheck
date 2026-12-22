@@ -19,3 +19,4 @@ NOTES.md
 .vscode/
 .DS_Store
 Thumbs.db
+out/report.html

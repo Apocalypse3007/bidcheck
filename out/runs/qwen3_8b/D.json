@@ -403,6 +403,7 @@
     "instruction_quotes_rejected": 0,
     "unsupported_rejected": 2,
     "rfp_text_rejected": 0,
+    "negation_rejected": 0,
     "pages_corrected": 0,
     "unverified_citations_in_report": 0,
     "trap": [],

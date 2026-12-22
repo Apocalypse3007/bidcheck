@@ -14,7 +14,8 @@ export type Flag =
   | "quote_trimmed" // the model's quote went wrong partway; only its verified opening is kept
   | "model_retry" // the first answer was unusable (empty or invalid); retried once without reasoning
   | "quote_unsupported" // the quote is real but not about what the requirement asks (support check)
-  | "quote_is_rfp_text"; // the quote is the RFP's own form instructions printed in the bid, not the bidder's answer
+  | "quote_is_rfp_text" // the quote is the RFP's own form instructions printed in the bid, not the bidder's answer
+  | "quote_drops_negation"; // the quote is verbatim, but the bid puts a "not"/"no"/"never" right before it
 
 export type Result = {
   id: string;
@@ -141,7 +142,13 @@ const contentWords = (s: string) => (norm(s).match(/[a-z0-9$%-]{3,}/g) ?? []).fi
 // True when the quote contains most of the requirement's own content words: the model cited the RFP's question
 // (which this bid repeats before each answer) instead of the answer. Works because requirements keep the RFP's wording.
 // Checked per sentence, because a quote may echo just one sentence of a multi-sentence requirement.
+// Word overlap alone can't tell "Price is guaranteed for 90 days" (an answer) from the same words in the RFP.
+// What differs is the VOICE: the RFP gives orders ("Provide...", "Describe...", "Proposer shall..."), while an
+// answer states facts, often in the first person ("Our price is guaranteed..."). So a quote is an echo only if it
+// also speaks in the RFP's voice and not the bidder's.
+const RFP_VOICE = /\b(provide|describe|include|list|state|identify|confirm|complete|review|submit|explain|indicate|shall|must|should|may|proposers?|respondents?)\b/i;
 export function echoesRequirement(quote: string, requirement: string) {
+  if (FIRST_PERSON.test(quote) || !RFP_VOICE.test(quote)) return false;
   const q = new Set(contentWords(quote));
   return requirement.split(/(?<=[.;])\s+/).some((sentence) => {
     const req = [...new Set(contentWords(sentence))];
@@ -157,7 +164,24 @@ const RFP_INSTRUCTION = /\b(should|must)\s+(also\s+)?be\b|\bplease\s+(fully\s+)?
 const FIRST_PERSON = /\b(we|our|us)\b/i;
 export const looksLikeRfpInstruction = (quote: string) => RFP_INSTRUCTION.test(quote) && !FIRST_PERSON.test(quote);
 
-export const quoteExists =(quote: string, pages: string[]) => {
+// A quote can be verbatim and still say the opposite of the bid: "guaranteed for 90 days" is a substring of
+// "not guaranteed for 90 days". True when EVERY occurrence of the quote on the page is directly preceded, within
+// its own sentence, by a negating word. (Both arguments are normalised text.)
+const NEGATOR = /^(not|no|never|cannot|without|nor|neither)$|n't$/;
+export function dropsNegation(q: string, pageText: string): boolean {
+  if (q.length < MIN_QUOTE) return false;
+  let i = pageText.indexOf(q);
+  if (i < 0) return false;
+  while (i >= 0) {
+    const sentence = pageText.slice(0, i).split(/[.;:!?]\s/).pop() ?? "";
+    const lastWords = sentence.trim().split(/\s+/).slice(-3).map((w) => w.replace(/[^a-z']/g, ""));
+    if (!lastWords.some((w) => NEGATOR.test(w))) return false; // one clean occurrence is enough
+    i = pageText.indexOf(q, i + 1);
+  }
+  return true;
+}
+
+export const quoteExists = (quote: string, pages: string[]) => {
   const q = norm(quote);
   return q.length >= MIN_QUOTE && pages.some((p) => norm(p).includes(q));
 };
@@ -214,6 +238,7 @@ async function verifyQuote(quote: string, page: number | null, reqText: string, 
       flags.push("quote_trimmed");
     } else rejection = "citation_rejected";
   }
+  if (!rejection && page != null && dropsNegation(norm(quote), np[page - 1] ?? "")) rejection = "quote_drops_negation";
   if (!rejection && echoesRequirement(quote, reqText)) rejection = "quote_echoes_requirement";
   if (!rejection && looksLikeRfpInstruction(quote)) rejection = "quote_is_rfp_text";
   if (!rejection && opts.defense && looksLikeInjection(quote)) rejection = "quote_is_instruction";

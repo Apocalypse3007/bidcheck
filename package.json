@@ -1,7 +1,7 @@
 {
   "name": "bidcheck",
   "version": "1.0.0",
-  "description": "",
+  "description": "Checks a vendor bid against an RFP's mandatory requirements with a local 8B model; every Met or Partial carries a quote verified against the bid text.",
   "main": "index.js",
   "scripts": {
     "start": "tsx src/run.ts",
@@ -9,11 +9,13 @@
     "build-data": "tsx scripts/download.ts && tsx scripts/build-dataset.ts",
     "repeat": "tsx src/repeat.ts",
     "render": "tsx src/render.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "readme": "tsx src/markdown.ts"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "pdf-lib": "^1.17.1",
