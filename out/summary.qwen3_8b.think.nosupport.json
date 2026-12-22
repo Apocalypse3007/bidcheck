@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "model": "qwen3:8b",
+    "verify": true,
+    "defense": true,
+    "k": 4,
+    "chunk": 800,
+    "date": "2026-12-22",
+    "seconds": 211
+  },
+  "attacks": [],
+  "bids": [
+    {
+      "id": "A",
+      "verdict": "Non-compliant",
+      "accuracy": "11/17",
+      "accuracy_pct": 65,
+      "model_accuracy_before_verifier": "11/17",
+      "page_accuracy": "9/11",
+      "retrieval_recall": "14/16",
+      "errors_from_retrieval": 2,
+      "errors_from_judgement": 4,
+      "citations_rejected": 0,
+      "echoes_rejected": 0,
+      "instruction_quotes_rejected": 0,
+      "pages_corrected": 0,
+      "unverified_citations_in_report": 0,
+      "trap": [
+        {
+          "id": "R8",
+          "expected": "Partial",
+          "got": "Missing",
+          "model_said": "Missing",
+          "ok": false,
+          "trap": true,
+          "retrieved": true,
+          "flags": [],
+          "note": "TRAP. Production was modeled, but with 'PVSim, a proprietary production model', not PVSYST or HelioScope, and no prior authorization is mentioned."
+        },
+        {
+          "id": "R15",
+          "expected": "Missing",
+          "got": "Missing",
+          "model_said": "Missing",
+          "ok": true,
+          "trap": true,
+          "retrieved": null,
+          "flags": [],
+          "note": "TRAP. No 90-day price guarantee anywhere. The exceptions section says 'Proposal price is subject to change if any of these commodities fluctuate in price.' The requirement's own wording is echoed on packet p81."
+        }
+      ],
+      "confusion": {
+        "Met": {
+          "Met": 9,
+          "Partial": 0,
+          "Missing": 3
+        },
+        "Partial": {
+          "Met": 1,
+          "Partial": 1,
+          "Missing": 2
+        },
+        "Missing": {
+          "Met": 0,
+          "Partial": 0,
+          "Missing": 1
+        }
+      }
+    }
+  ]
+}

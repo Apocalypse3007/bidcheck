@@ -1,0 +1,21 @@
+node_modules/
+
+# Rebuilt by `npm run build-data` (the packet is downloaded, the bids are built from it)
+data/raw/
+data/bids/
+
+# Run artefacts: the embedding cache and logs are rebuilt on every run
+out/cache/
+out/*.log
+out/report.*.html
+
+# One-off helper and personal study notes
+scripts/queue.sh
+LEARNING_PLAN.md
+NOTES.md
+
+# Local / editor
+.env
+.vscode/
+.DS_Store
+Thumbs.db

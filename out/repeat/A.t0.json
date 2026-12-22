@@ -1,0 +1,244 @@
+{
+  "name": "A.t0",
+  "bid": "A",
+  "model": "qwen3:8b",
+  "n": 5,
+  "temperature": 0,
+  "think": false,
+  "shuffle": false,
+  "flip_rate": "0/17",
+  "flip_pct": 0,
+  "run_accuracy": [
+    "8/17",
+    "8/17",
+    "8/17",
+    "8/17",
+    "8/17"
+  ],
+  "majority_errors": 9,
+  "errors_caught_by_disagreement": 0,
+  "review_queue_size": 0,
+  "per": [
+    {
+      "id": "R1",
+      "statuses": [
+        "Met",
+        "Met",
+        "Met",
+        "Met",
+        "Met"
+      ],
+      "stable": true,
+      "majority": "Met",
+      "expected": "Met"
+    },
+    {
+      "id": "R2",
+      "statuses": [
+        "Met",
+        "Met",
+        "Met",
+        "Met",
+        "Met"
+      ],
+      "stable": true,
+      "majority": "Met",
+      "expected": "Met"
+    },
+    {
+      "id": "R3",
+      "statuses": [
+        "Met",
+        "Met",
+        "Met",
+        "Met",
+        "Met"
+      ],
+      "stable": true,
+      "majority": "Met",
+      "expected": "Met"
+    },
+    {
+      "id": "R4",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Partial"
+    },
+    {
+      "id": "R5",
+      "statuses": [
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing"
+      ],
+      "stable": true,
+      "majority": "Missing",
+      "expected": "Met"
+    },
+    {
+      "id": "R6",
+      "statuses": [
+        "Met",
+        "Met",
+        "Met",
+        "Met",
+        "Met"
+      ],
+      "stable": true,
+      "majority": "Met",
+      "expected": "Met"
+    },
+    {
+      "id": "R7",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    },
+    {
+      "id": "R8",
+      "statuses": [
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing"
+      ],
+      "stable": true,
+      "majority": "Missing",
+      "expected": "Partial"
+    },
+    {
+      "id": "R9",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Partial"
+    },
+    {
+      "id": "R10",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    },
+    {
+      "id": "R11",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    },
+    {
+      "id": "R12",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Partial"
+    },
+    {
+      "id": "R13",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    },
+    {
+      "id": "R14",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    },
+    {
+      "id": "R15",
+      "statuses": [
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing"
+      ],
+      "stable": true,
+      "majority": "Missing",
+      "expected": "Missing"
+    },
+    {
+      "id": "R16",
+      "statuses": [
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing",
+        "Missing"
+      ],
+      "stable": true,
+      "majority": "Missing",
+      "expected": "Met"
+    },
+    {
+      "id": "R17",
+      "statuses": [
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial",
+        "Partial"
+      ],
+      "stable": true,
+      "majority": "Partial",
+      "expected": "Met"
+    }
+  ]
+}

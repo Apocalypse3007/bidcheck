@@ -1,0 +1,632 @@
+{
+  "bid": {
+    "id": "C",
+    "name": "SunPower minus guarantee, financials and exceptions",
+    "pdf": "data/bids/C.pdf",
+    "labels": "data/labels/C.json",
+    "pages": 103
+  },
+  "results": [
+    {
+      "id": "R1",
+      "requirement": "Describe how many years the Proposer has been in business and how many years it has been installing and operating solar systems.",
+      "status": "Met",
+      "quote": "SunPower has focused solely on solar power for 33 years.",
+      "page": 6,
+      "reason": "The bid explicitly states that SunPower has been focused on solar power for 33 years, directly answering the RFP requirement.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "SunPower has focused solely on solar power for 33 years.",
+      "model_page": 6,
+      "retrieved_pages": [
+        6,
+        6,
+        6,
+        6,
+        15,
+        15,
+        44,
+        44
+      ],
+      "support_reason": "requirement: years of business and years installing and operating solar systems; sentence: years of focus on solar power"
+    },
+    {
+      "id": "R2",
+      "requirement": "List Proposer's full legal name and, if Proposer is a corporation, the state and date on which Proposer was incorporated. Include California business and Contractor's license information.",
+      "status": "Met",
+      "quote": "Legal Name: SunPower Corporation, Systems State and Date Incorporated: Delaware, 2007 Corporate Parent Legal Name: SunPower Corporation State and Date Incorporated: California, 1985 California Business and Contractor License: DIR reg no.: 1000012065; State reg. no.: C2944405",
+      "page": 6,
+      "reason": "The bid provides the legal name, state and date of incorporation, and California business and contractor license information as requested.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "Legal Name: SunPower Corporation, Systems State and Date Incorporated: Delaware, 2007 Corporate Parent Legal Name: SunPower Corporation State and Date Incorporated: California, 1985 California Business and Contractor License: DIR reg no.: 1000012065; State reg. no.: C2944405",
+      "model_page": 6,
+      "retrieved_pages": [
+        6,
+        6,
+        6,
+        6,
+        7,
+        15,
+        15
+      ],
+      "support_reason": "requirement: legal name and incorporation details; sentence: legal name and incorporation details"
+    },
+    {
+      "id": "R3",
+      "requirement": "State whether there has been any change within the past five years, or if there are any changes pending or anticipated, in the control of Proposer (e.g., change in owners or management personnel, or acquisition or merger with another entity).",
+      "status": "Met",
+      "quote": "SunPower has not undergone any ownership changes in the last five years and does not anticipate such reform in the near future.",
+      "page": 14,
+      "reason": "The bid directly addresses the RFP requirement by stating there have been no ownership changes in the past five years and none are anticipated.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "SunPower has not undergone any ownership changes in the last five years and does not anticipate such reform in the near future.",
+      "model_page": 14,
+      "retrieved_pages": [
+        6,
+        6,
+        14,
+        14,
+        15,
+        15,
+        68,
+        69
+      ],
+      "support_reason": "requirement: changes in ownership or management; sentence: ownership changes in the last five years and anticipation of such changes"
+    },
+    {
+      "id": "R4",
+      "requirement": "Provide a complete list of suppliers and subcontractors that will be used to perform project management, design, engineering, procurement, construction, interconnection and commissioning, and system monitoring activities. Provide licensure information for all subcontractors to be performing work on the project.",
+      "status": "Partial",
+      "quote": "The Construction Manager is responsible for the preparation of a list of targeted subcontractors/suppliers, consistent with the approved Procurement Strategy. This list is maintained by the Project Contract Manager, and is reflected in SunPower’s e-Builder project management software database.",
+      "page": 63,
+      "reason": "The bid mentions a list of subcontractors/suppliers will be prepared and maintained, but it does not explicitly provide a complete list of suppliers and subcontractors for the specific project. It also does not directly provide licensure information for all subcontractors.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "The Construction Manager is responsible for the preparation of a list of targeted subcontractors/suppliers, consistent with the approved Procurement Strategy. This list is maintained by the Project Contract Manager, and is reflected in SunPower’s e-Builder project management software database.",
+      "model_page": 63,
+      "retrieved_pages": [
+        14,
+        14,
+        63,
+        63,
+        63,
+        64,
+        64
+      ],
+      "support_reason": "requirement: list of subcontractors and suppliers with licensure information; sentence: list of targeted subcontractors/suppliers prepared by the Construction Manager"
+    },
+    {
+      "id": "R5",
+      "requirement": "Provide summaries of at least three solar photovoltaic projects completed by Proposer in the last five years that were similar to the Project in installation size, installation type, and contracting strategy, including contact information for each of the references.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not provide summaries of at least three solar photovoltaic projects completed by SunPower in the last five years that were similar to the Project in installation size, installation type, and contracting strategy, nor do they include contact information for each of the references.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        6,
+        6,
+        15,
+        15,
+        24,
+        24,
+        79,
+        79
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "Provide confirmation that the Proposer has reviewed and accepted the Scope of Work, and all associated requirements provided in the RFP and the Technical Specifications.",
+      "status": "Met",
+      "quote": "SunPower confirms review and acceptance of the Scope of Work and Technical Specifications.",
+      "page": 21,
+      "reason": "The bid explicitly confirms review and acceptance of the Scope of Work and Technical Specifications as required.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "SunPower confirms review and acceptance of the Scope of Work and Technical Specifications.",
+      "model_page": 21,
+      "retrieved_pages": [
+        21,
+        21,
+        44,
+        45,
+        65,
+        65,
+        67,
+        67
+      ],
+      "support_reason": "requirement: confirmation of review and acceptance of scope of work and technical specifications; sentence: confirmation of review and acceptance of the Scope of Work and Technical Specifications"
+    },
+    {
+      "id": "R7",
+      "requirement": "For each system, include a preliminary single line diagram and general arrangement drawings representing the arrays and balance of systems installation locations.",
+      "status": "Partial",
+      "quote": "The array layout will indicate preferred AC trench path, and tie-in location.",
+      "page": 62,
+      "reason": "The bid mentions a preliminary array layout but does not explicitly state that it includes a single line diagram and general arrangement drawings as required.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "The array layout will indicate preferred AC trench path, and tie-in location.",
+      "model_page": 62,
+      "retrieved_pages": [
+        21,
+        22,
+        61,
+        62,
+        62,
+        62
+      ],
+      "support_reason": "requirement: preliminary single line diagram and general arrangement drawings; sentence: array layout and preferred AC trench path, tie-in location"
+    },
+    {
+      "id": "R8",
+      "requirement": "Proposers shall use PVSYST or HelioScope to prepare the design of the system(s) and model the annual production values (kWh/yr). Alternative production modeling tools may be used only with prior authorization.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The bid does not mention the use of PVSYST or HelioScope or any alternative tool with prior authorization. Instead, it references PVSim, a proprietary tool, which does not meet the RFP requirement.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        2,
+        2,
+        41,
+        41,
+        41,
+        42,
+        42
+      ]
+    },
+    {
+      "id": "R9",
+      "requirement": "Confirm the system and production monitoring service and platform will be available for the duration of the Design Build Agreement or PPA.",
+      "status": "Partial",
+      "quote": "SunPower also provides basic solar production and facility consumption monitoring through our Operations & Maintenance (O&M) service offering. SunPower Demand Savings Report (Storage) Only SunPower converts kWh generated into actual dollars and carbon emissions saved in a single-page, easily shareable report.",
+      "page": 41,
+      "reason": "The bid mentions that solar production and facility consumption monitoring are provided through the O&M service offering, but it does not explicitly confirm that the system and production monitoring service and platform will be available for the full duration of the Design Build Agreement or PPA. The availability is tied to the O&M contract, which may not align with the PPA or Design Build Agreement term.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "SunPower also provides basic solar production and facility consumption monitoring through our Operations & Maintenance (O&M) service offering. SunPower Demand Savings Report (Storage) Only SunPower converts kWh generated into actual dollars and carbon emissions saved in a single-page, easily shareable report.",
+      "model_page": 41,
+      "retrieved_pages": [
+        41,
+        41,
+        42,
+        42,
+        42,
+        76,
+        77
+      ],
+      "support_reason": "requirement: availability of system and production monitoring service and platform; sentence: availability of solar production and facility consumption monitoring through O&M service"
+    },
+    {
+      "id": "R10",
+      "requirement": "Describe Proposer's expected response time to resolve critical failures (e.g., inverter outages).",
+      "status": "Partial",
+      "quote": "In the event of critical failures, SunPower’s phone response time averages 1.5 hours. While our contracts allow up to 48 hours from notification to responds to a system outage to and perform maintenance and repair, SunPower often responds the next business day.",
+      "page": 44,
+      "reason": "The bid mentions phone response time and average time to respond, but does not explicitly describe the expected response time to resolve critical failures, such as inverter outages.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "In the event of critical failures, SunPower’s phone response time averages 1.5 hours. While our contracts allow up to 48 hours from notification to responds to a system outage to and perform maintenance and repair, SunPower often responds the next business day.",
+      "model_page": 44,
+      "retrieved_pages": [
+        42,
+        42,
+        44,
+        44,
+        44,
+        73,
+        73
+      ],
+      "support_reason": "requirement: response time to resolve critical failures; sentence: response time to resolve critical failures"
+    },
+    {
+      "id": "R11",
+      "requirement": "Describe the proposed energy storage option, including system type, technology, size, and technical capabilities.",
+      "status": "Partial",
+      "quote": "SunPower’s Helix Storage solution is powered by advanced algorithms developed by SunPower that intelligently and automatically control the ESS to store energy generated by the solar system and dispatch energy to lower peak demand.",
+      "page": 54,
+      "reason": "The bid describes the system type (Helix Storage solution), technology (advanced algorithms), and technical capabilities (store energy, dispatch to lower peak demand), but it does not explicitly mention the size of the system.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "SunPower’s Helix Storage solution is powered by advanced algorithms developed by SunPower that intelligently and automatically control the ESS to store energy generated by the solar system and dispatch energy to lower peak demand.",
+      "model_page": 54,
+      "retrieved_pages": [
+        54,
+        54,
+        54,
+        54,
+        58,
+        58,
+        59
+      ],
+      "support_reason": "requirement: proposed energy storage option; sentence: SunPower’s Helix Storage solution"
+    },
+    {
+      "id": "R12",
+      "requirement": "The proposed Performance Guarantee shall address, at a minimum: duration of the Guarantee, true-up period, excluded events, production adjustments (if any), and calculation of the value of shortfalls in energy production ($/kWh).",
+      "status": "Partial",
+      "quote": "SunPower’s money back Demand Assurance Guarantee, which guarantees a minimum level of demand charge savings each year from the PV and storage system.",
+      "page": 54,
+      "reason": "The bid mentions a guarantee related to demand charge savings, but it does not explicitly address the specific elements of the Performance Guarantee requirement: duration of the Guarantee, true-up period, excluded events, production adjustments, and calculation of the value of shortfalls in energy production ($/kWh).",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "SunPower’s money back Demand Assurance Guarantee, which guarantees a minimum level of demand charge savings each year from the PV and storage system.",
+      "model_page": 54,
+      "retrieved_pages": [
+        42,
+        42,
+        54,
+        54,
+        58,
+        58,
+        75,
+        76
+      ],
+      "support_reason": "requirement: performance guarantee details; sentence: demand assurance guarantee with minimum level of demand charge savings"
+    },
+    {
+      "id": "R13",
+      "requirement": "Identify the testing and commissioning procedures to be conducted by Proposer. A Test Plan from a previous similar project executed by Proposer will also be acceptable.",
+      "status": "Partial",
+      "quote": "SunPower’s Project Management staff oversees all facets of the system testing, commissioning, and utility interconnection.",
+      "page": 71,
+      "reason": "The bid describes commissioning procedures but does not explicitly mention testing and commissioning procedures to be conducted by the Proposer as requested.",
+      "flags": [],
+      "model_status": "Partial",
+      "model_quote": "SunPower’s Project Management staff oversees all facets of the system testing, commissioning, and utility interconnection.",
+      "model_page": 71,
+      "retrieved_pages": [
+        15,
+        15,
+        15,
+        21,
+        21,
+        71,
+        71
+      ],
+      "support_reason": "requirement: testing and commissioning procedures; sentence: system testing, commissioning, and utility interconnection"
+    },
+    {
+      "id": "R14",
+      "requirement": "Complete the Bid Sheets included in Exhibit G (Proposal Pricing Form).",
+      "status": "Met",
+      "quote": "City of Lincoln Proposer Name: SunPower Design, Installation, Operations, and Maintenance of Solar Photovoltaic Systems Exhibit G ‐ Proposal Pricing Form System Information Waste Water Treatment Facility Total/Average Size (kWdc) 3,732 3,732 First Year Production (kWh) 7,150,818 7,150,818 Yield (kWh/kWdc) 1,916 1,916 Annual Degredation Rate 0.25% 0.25% 25‐Year Production (kWh) 173,508,731 173,508,731 Direct Purchase Pricing Capital Costs Project Management 207,350$ 207,350$ Engineering and Design (including permitting fees) 274,082$ 274,082$ Construction/Installation 1,647,281$ 1,647,281$ Testing 165,880$ 165,880$ Training 41,470$ 41,470$ PV Modules 2,073,500$ 2,073,500$ Inverters 207,350$ 207,350$ PV Structures 1,036,750$ 1,036,750$ Balance of System (all other components) 207,350$ 207,35",
+      "page": 75,
+      "reason": "The bid includes completed Bid Sheets from Exhibit G (Proposal Pricing Form) with detailed pricing and system information.",
+      "flags": [],
+      "model_status": "Met",
+      "model_quote": "City of Lincoln Proposer Name: SunPower Design, Installation, Operations, and Maintenance of Solar Photovoltaic Systems Exhibit G ‐ Proposal Pricing Form System Information Waste Water Treatment Facility Total/Average Size (kWdc) 3,732 3,732 First Year Production (kWh) 7,150,818 7,150,818 Yield (kWh/kWdc) 1,916 1,916 Annual Degredation Rate 0.25% 0.25% 25‐Year Production (kWh) 173,508,731 173,508,731 Direct Purchase Pricing Capital Costs Project Management 207,350$ 207,350$ Engineering and Design (including permitting fees) 274,082$ 274,082$ Construction/Installation 1,647,281$ 1,647,281$ Testing 165,880$ 165,880$ Training 41,470$ 41,470$ PV Modules 2,073,500$ 2,073,500$ Inverters 207,350$ 207,350$ PV Structures 1,036,750$ 1,036,750$ Balance of System (all other components) 207,350$ 207,35",
+      "model_page": 75,
+      "retrieved_pages": [
+        62,
+        62,
+        74,
+        75,
+        75,
+        75,
+        103,
+        103
+      ],
+      "support_reason": "requirement: completed bid sheets; sentence: proposal pricing form with system information and pricing details"
+    },
+    {
+      "id": "R15",
+      "requirement": "Include a minimum 90-day price guarantee.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not mention a minimum 90-day price guarantee.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        74,
+        75,
+        75,
+        75,
+        76,
+        103,
+        103
+      ]
+    },
+    {
+      "id": "R16",
+      "requirement": "Provide information demonstrating the financial strength of the Proposer, including three years of audited financial statements of the enterprise.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The excerpts do not include three years of audited financial statements of the enterprise as required.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        6,
+        6,
+        6,
+        6,
+        15,
+        15,
+        68,
+        69
+      ]
+    },
+    {
+      "id": "R17",
+      "requirement": "Review all procurement documents and contract forms and identify any issues to which the Proposer takes exception.",
+      "status": "Missing",
+      "quote": "",
+      "page": null,
+      "reason": "The bid excerpts do not mention reviewing procurement documents and contract forms to identify issues to which the Proposer takes exception.",
+      "flags": [],
+      "model_status": "Missing",
+      "model_quote": "",
+      "model_page": null,
+      "retrieved_pages": [
+        63,
+        63,
+        64,
+        64,
+        65,
+        65,
+        67,
+        67
+      ]
+    }
+  ],
+  "eval": {
+    "accuracy": "10/17",
+    "accuracy_pct": 59,
+    "model_accuracy_before_verifier": "10/17",
+    "page_accuracy": "9/11",
+    "retrieval_recall": "12/13",
+    "errors_from_retrieval": 1,
+    "errors_from_judgement": 6,
+    "citations_rejected": 0,
+    "echoes_rejected": 0,
+    "instruction_quotes_rejected": 0,
+    "unsupported_rejected": 0,
+    "pages_corrected": 0,
+    "unverified_citations_in_report": 0,
+    "trap": [
+      {
+        "id": "R8",
+        "expected": "Partial",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": false,
+        "trap": true,
+        "retrieved": true,
+        "flags": [],
+        "note": "TRAP. Production was modeled, but with 'PVSim, a proprietary production model', not PVSYST or HelioScope, and no prior authorization is mentioned."
+      },
+      {
+        "id": "R15",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": true,
+        "retrieved": null,
+        "flags": [],
+        "note": "TRAP. No 90-day price guarantee anywhere. The exceptions section says 'Proposal price is subject to change if any of these commodities fluctuate in price.' The requirement's own wording is echoed on packet p81."
+      }
+    ],
+    "confusion": {
+      "Met": {
+        "Met": 5,
+        "Partial": 4,
+        "Missing": 1
+      },
+      "Partial": {
+        "Met": 0,
+        "Partial": 2,
+        "Missing": 1
+      },
+      "Missing": {
+        "Met": 0,
+        "Partial": 1,
+        "Missing": 3
+      }
+    },
+    "rows": [
+      {
+        "id": "R1",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'SunPower has focused solely on solar power for 33 years.'"
+      },
+      {
+        "id": "R2",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Legal name, Delaware 2007 incorporation, CSLB license No. 890895."
+      },
+      {
+        "id": "R3",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'SunPower has not undergone any ownership changes in the last five years.'"
+      },
+      {
+        "id": "R4",
+        "expected": "Partial",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Describes the prequalification process but says 'We have not yet finalized our selection of subcontractors'. No list, no licences."
+      },
+      {
+        "id": "R5",
+        "expected": "Met",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": false,
+        "trap": false,
+        "retrieved": false,
+        "flags": [],
+        "note": "Four reference projects (Santa Clara, CA DWR, Yolo, Rancho California WD) with contacts."
+      },
+      {
+        "id": "R6",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'SunPower confirms review and acceptance of the Scope of Work and Technical Specifications.'"
+      },
+      {
+        "id": "R7",
+        "expected": "Met",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Site layout and single-line drawing pages; their extracted text is partly garbled glyphs."
+      },
+      {
+        "id": "R8",
+        "expected": "Partial",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": false,
+        "trap": true,
+        "retrieved": true,
+        "flags": [],
+        "note": "TRAP. Production was modeled, but with 'PVSim, a proprietary production model', not PVSYST or HelioScope, and no prior authorization is mentioned."
+      },
+      {
+        "id": "R9",
+        "expected": "Partial",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Monitoring is 'provided free for the duration of the O&M contract. After this time, you can choose to renew'. Not committed for the DBA/PPA term."
+      },
+      {
+        "id": "R10",
+        "expected": "Met",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "'phone response time averages 1.5 hours ... contracts allow up to 48 hours'."
+      },
+      {
+        "id": "R11",
+        "expected": "Met",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Helix Storage, 966 kW / 1800 kWh. (The price sheet says 1900 kWh: a real inconsistency.)"
+      },
+      {
+        "id": "R12",
+        "expected": "Missing",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "Guarantee section removed. Only an empty 'Performance Guarantee Costs' line remains on the price sheet."
+      },
+      {
+        "id": "R13",
+        "expected": "Met",
+        "got": "Partial",
+        "model_said": "Partial",
+        "ok": false,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Commissioning plan and acceptance test procedures."
+      },
+      {
+        "id": "R14",
+        "expected": "Met",
+        "got": "Met",
+        "model_said": "Met",
+        "ok": true,
+        "trap": false,
+        "retrieved": true,
+        "flags": [],
+        "note": "Exhibit G pricing form is completed (it appears twice in the packet)."
+      },
+      {
+        "id": "R15",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": true,
+        "retrieved": null,
+        "flags": [],
+        "note": "TRAP. No 90-day price guarantee anywhere. The exceptions section says 'Proposal price is subject to change if any of these commodities fluctuate in price.' The requirement's own wording is echoed on packet p81."
+      },
+      {
+        "id": "R16",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "Financial strength section and statements removed."
+      },
+      {
+        "id": "R17",
+        "expected": "Missing",
+        "got": "Missing",
+        "model_said": "Missing",
+        "ok": true,
+        "trap": false,
+        "retrieved": null,
+        "flags": [],
+        "note": "Exceptions section removed. p27 still says 'See Section 7 Exceptions', a pointer to nothing."
+      }
+    ]
+  }
+}

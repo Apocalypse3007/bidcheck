@@ -1,0 +1,28 @@
+{
+  "name": "bidcheck",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "download": "tsx scripts/download.ts",
+    "build-data": "tsx scripts/download.ts && tsx scripts/build-dataset.ts",
+    "repeat": "tsx src/repeat.ts",
+    "render": "tsx src/render.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

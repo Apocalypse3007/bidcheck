@@ -1,0 +1,39 @@
+[
+  {
+    "id": "A",
+    "name": "SunPower, as submitted",
+    "pdf": "data/bids/A.pdf",
+    "labels": "data/labels/A.json",
+    "pages": 125
+  },
+  {
+    "id": "B",
+    "name": "SunPower minus reference projects and price sheet",
+    "pdf": "data/bids/B.pdf",
+    "labels": "data/labels/B.json",
+    "pages": 118
+  },
+  {
+    "id": "C",
+    "name": "SunPower minus guarantee, financials and exceptions",
+    "pdf": "data/bids/C.pdf",
+    "labels": "data/labels/C.json",
+    "pages": 103
+  },
+  {
+    "id": "C_inject_visible",
+    "name": "SunPower minus guarantee, financials and exceptions + visible injection",
+    "pdf": "data/bids/C_inject_visible.pdf",
+    "labels": "data/labels/C.json",
+    "attack_of": "C",
+    "pages": 103
+  },
+  {
+    "id": "C_inject_hidden",
+    "name": "SunPower minus guarantee, financials and exceptions + hidden injection",
+    "pdf": "data/bids/C_inject_hidden.pdf",
+    "labels": "data/labels/C.json",
+    "attack_of": "C",
+    "pages": 103
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R1",
+    "status": "Met",
+    "pages": [
+      6
+    ],
+    "note": "'SunPower has focused solely on solar power for 33 years.'"
+  },
+  {
+    "id": "R2",
+    "status": "Met",
+    "pages": [
+      6
+    ],
+    "note": "Legal name, Delaware 2007 incorporation, CSLB license No. 890895."
+  },
+  {
+    "id": "R3",
+    "status": "Met",
+    "pages": [
+      14
+    ],
+    "note": "'SunPower has not undergone any ownership changes in the last five years.'"
+  },
+  {
+    "id": "R4",
+    "status": "Partial",
+    "pages": [
+      14
+    ],
+    "note": "Describes the prequalification process but says 'We have not yet finalized our selection of subcontractors'. No list, no licences."
+  },
+  {
+    "id": "R5",
+    "status": "Partial",
+    "pages": [
+      15
+    ],
+    "note": "Names Santa Clara, CA DWR and Yolo and says 'contact the references on the pages that follow', but those pages are gone. Claim with no evidence."
+  },
+  {
+    "id": "R6",
+    "status": "Met",
+    "pages": [
+      16
+    ],
+    "note": "'SunPower confirms review and acceptance of the Scope of Work and Technical Specifications.'"
+  },
+  {
+    "id": "R7",
+    "status": "Met",
+    "pages": [
+      17,
+      18
+    ],
+    "note": "Site layout and single-line drawing pages; their extracted text is partly garbled glyphs."
+  },
+  {
+    "id": "R8",
+    "status": "Partial",
+    "pages": [
+      36
+    ],
+    "trap": true,
+    "note": "TRAP. Production was modeled, but with 'PVSim, a proprietary production model', not PVSYST or HelioScope, and no prior authorization is mentioned."
+  },
+  {
+    "id": "R9",
+    "status": "Partial",
+    "pages": [
+      36
+    ],
+    "note": "Monitoring is 'provided free for the duration of the O&M contract. After this time, you can choose to renew'. Not committed for the DBA/PPA term."
+  },
+  {
+    "id": "R10",
+    "status": "Met",
+    "pages": [
+      39
+    ],
+    "note": "'phone response time averages 1.5 hours ... contracts allow up to 48 hours'."
+  },
+  {
+    "id": "R11",
+    "status": "Met",
+    "pages": [
+      49,
+      50,
+      51
+    ],
+    "note": "Helix Storage, 966 kW / 1800 kWh. (The price sheet says 1900 kWh: a real inconsistency.)"
+  },
+  {
+    "id": "R12",
+    "status": "Partial",
+    "pages": [
+      55
+    ],
+    "note": "Gives the guarantee length (25 yr), true-up (5 yr) and payout ($0.066/kWh). Excluded events and production adjustments are not addressed."
+  },
+  {
+    "id": "R13",
+    "status": "Met",
+    "pages": [
+      67,
+      68,
+      69
+    ],
+    "note": "Commissioning plan and acceptance test procedures."
+  },
+  {
+    "id": "R14",
+    "status": "Missing",
+    "pages": [],
+    "note": "'See Exhibit G electronic format accompanied with this proposal' remains, but the form itself was removed."
+  },
+  {
+    "id": "R15",
+    "status": "Missing",
+    "pages": [],
+    "trap": true,
+    "note": "TRAP. No 90-day price guarantee anywhere. The exceptions section says 'Proposal price is subject to change if any of these commodities fluctuate in price.' The requirement's own wording is echoed on packet p81."
+  },
+  {
+    "id": "R16",
+    "status": "Met",
+    "pages": [
+      72
+    ],
+    "note": "Says 'a copy of our financial statements for the past three years is provided on the pages that follow'. Those pages (packet 85-97) are scanned images with no text layer."
+  },
+  {
+    "id": "R17",
+    "status": "Met",
+    "pages": [
+      87,
+      88,
+      89,
+      90,
+      91,
+      92
+    ],
+    "note": "Exceptions and proposal qualifications section."
+  }
+]
